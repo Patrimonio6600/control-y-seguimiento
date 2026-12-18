@@ -54,11 +54,7 @@
             --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -80,117 +76,50 @@
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
         }
 
-        .container {
-            width: 100%;
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 1rem;
-        }
+        .container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 1rem; }
 
         .header-top {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: 1rem 0;
+            display: flex; flex-wrap: wrap; align-items: center;
+            justify-content: space-between; gap: 1rem; padding: 1rem 0;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
+        .brand { display: flex; align-items: center; gap: 0.75rem; }
 
         .brand-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
+            width: 44px; height: 44px; border-radius: 12px;
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
 
-        .brand h1 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            line-height: 1.2;
-        }
+        .brand h1 { font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
+        .brand p { font-size: 0.8rem; color: #cbd5e1; margin-top: 2px; }
 
-        .brand p {
-            font-size: 0.8rem;
-            color: #cbd5e1;
-            margin-top: 2px;
-        }
-
-        .header-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.5rem;
-        }
+        .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 
         .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.35rem 0.75rem;
-            border-radius: 999px;
-            background-color: var(--bg-header-subtle);
-            border: 1px solid #334155;
-            font-size: 0.75rem;
-            color: #e2e8f0;
-            font-weight: 600;
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            padding: 0.35rem 0.75rem; border-radius: 999px;
+            background-color: var(--bg-header-subtle); border: 1px solid #334155;
+            font-size: 0.75rem; color: #e2e8f0; font-weight: 600;
         }
 
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: #f59e0b;
-        }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #f59e0b; }
         .status-dot.online { background-color: #22c55e; }
         .status-dot.error { background-color: #ef4444; }
 
-        .tabs {
-            display: flex;
-            gap: 0.25rem;
-            overflow-x: auto;
-        }
+        .tabs { display: flex; gap: 0.25rem; overflow-x: auto; }
 
         .tab-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.8rem 1rem;
-            background: transparent;
-            border: none;
-            border-bottom: 3px solid transparent;
-            color: #94a3b8;
-            font-size: 0.875rem;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.8rem 1rem; background: transparent; border: none;
+            border-bottom: 3px solid transparent; color: #94a3b8;
+            font-size: 0.875rem; font-weight: 600; cursor: pointer; white-space: nowrap;
         }
         .tab-btn:hover { color: #f8fafc; }
-        .tab-btn.active {
-            color: #ffffff;
-            border-bottom-color: #3b82f6;
-        }
+        .tab-btn.active { color: #ffffff; border-bottom-color: #3b82f6; }
 
-        main {
-            flex: 1;
-            padding: 1.5rem 0 2.5rem;
-        }
-
-        .section-panel {
-            display: none;
-            flex-direction: column;
-            gap: 1.25rem;
-            animation: fadeIn 0.2s ease-out;
-        }
+        main { flex: 1; padding: 1.5rem 0 2.5rem; }
+        .section-panel { display: none; flex-direction: column; gap: 1.25rem; animation: fadeIn 0.2s ease-out; }
         .section-panel.active { display: flex; }
 
         @keyframes fadeIn {
@@ -198,22 +127,12 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-            gap: 0.85rem;
-        }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; }
 
         .kpi-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.1rem 1.25rem;
-            box-shadow: var(--shadow);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 1.1rem 1.25rem; box-shadow: var(--shadow);
+            display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
         }
         .kpi-card.amber { border-color: var(--st-firma-bd); }
         .kpi-card.orange { border-color: var(--st-parcial-bd); }
@@ -221,110 +140,43 @@
         .kpi-card.green { border-color: var(--st-derivado-bd); }
         .kpi-card.slate { border-color: var(--st-pendiente-bd); }
 
-        .kpi-label {
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-        }
-
-        .kpi-value {
-            font-size: 1.75rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-top: 0.25rem;
-        }
+        .kpi-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+        .kpi-value { font-size: 1.75rem; font-weight: 800; line-height: 1.2; margin-top: 0.25rem; }
         .kpi-card.amber .kpi-value { color: #b45309; }
         .kpi-card.orange .kpi-value { color: #c2410c; }
         .kpi-card.blue .kpi-value { color: #1d4ed8; }
         .kpi-card.green .kpi-value { color: #15803d; }
 
         .toolbar {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 0.9rem;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            align-items: center;
-            justify-content: space-between;
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 0.9rem; box-shadow: var(--shadow);
+            display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between;
         }
 
-        .filters-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.65rem;
-            flex: 1;
-            min-width: 240px;
-        }
+        .filters-group { display: flex; flex-wrap: wrap; gap: 0.65rem; flex: 1; min-width: 240px; }
+        .search-wrap { position: relative; flex: 1; min-width: 200px; }
+        .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8; pointer-events: none; }
 
-        .search-wrap {
-            position: relative;
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .search-wrap svg {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #94a3b8;
-            pointer-events: none;
-        }
-
-        input[type="text"],
-        input[type="number"],
-        input[type="date"],
-        select,
-        textarea {
-            width: 100%;
-            padding: 0.6rem 0.85rem;
-            font-size: 0.875rem;
-            font-family: inherit;
-            color: var(--text-main);
-            background-color: #f8fafc;
-            border: 1px solid var(--border-strong);
-            border-radius: var(--radius-sm);
-            outline: none;
+        input[type="text"], input[type="number"], input[type="date"], select, textarea {
+            width: 100%; padding: 0.6rem 0.85rem; font-size: 0.875rem; font-family: inherit;
+            color: var(--text-main); background-color: #f8fafc;
+            border: 1px solid var(--border-strong); border-radius: var(--radius-sm); outline: none;
         }
         .search-wrap input { padding-left: 2.3rem; }
         input:focus, select:focus, textarea:focus {
-            background-color: #ffffff;
-            border-color: var(--primary);
+            background-color: #ffffff; border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
         }
 
-        .filter-select {
-            width: auto;
-            min-width: 165px;
-            font-weight: 500;
-        }
-
-        .actions-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
+        .filter-select { width: auto; min-width: 165px; font-weight: 500; }
+        .actions-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
         .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            padding: 0.6rem 1rem;
-            font-size: 0.85rem;
-            font-weight: 600;
-            font-family: inherit;
-            border-radius: var(--radius-sm);
-            border: 1px solid transparent;
-            cursor: pointer;
-            white-space: nowrap;
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+            padding: 0.6rem 1rem; font-size: 0.85rem; font-weight: 600; font-family: inherit;
+            border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; white-space: nowrap;
         }
-        .btn-sm { padding: 0.42rem 0.75rem; font-size: 0.78rem; }
+        .btn-sm { padding: 0.4rem 0.7rem; font-size: 0.78rem; }
         .btn-primary { background-color: var(--primary); color: #ffffff; }
         .btn-primary:hover { background-color: var(--primary-hover); }
         .btn-secondary { background-color: #f1f5f9; color: #334155; border-color: var(--border-strong); }
@@ -335,76 +187,37 @@
         .btn-danger:hover { background-color: var(--danger-hover); }
 
         .btn-icon {
-            padding: 0.4rem;
-            border-radius: 8px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
+            padding: 0.4rem; border-radius: 8px; background: transparent;
+            border: none; cursor: pointer; display: inline-flex; align-items: center;
         }
         .btn-icon.edit { color: #2563eb; }
         .btn-icon.edit:hover { background-color: #eff6ff; }
         .btn-icon.delete { color: #dc2626; }
         .btn-icon.delete:hover { background-color: #fee2e2; }
 
-        .table-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-        }
+        .table-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
         .table-responsive { overflow-x: auto; }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.85rem;
-            min-width: 960px;
-        }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem; min-width: 960px; }
         table.compact { min-width: 860px; }
-
         thead th {
-            background-color: #1e293b;
-            color: #f8fafc;
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding: 0.85rem 0.9rem;
-            white-space: nowrap;
+            background-color: #1e293b; color: #f8fafc; font-size: 0.72rem;
+            font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+            padding: 0.85rem 0.9rem; white-space: nowrap;
         }
-
-        tbody td {
-            padding: 0.75rem 0.9rem;
-            border-bottom: 1px solid var(--border);
-            vertical-align: middle;
-        }
+        tbody td { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
         tbody tr:last-child td { border-bottom: none; }
         tbody tr:hover { background-color: #f8fafc; }
 
         .text-right { text-align: right; }
         .text-center { text-align: center; }
         .nowrap { white-space: nowrap; }
-        .truncate {
-            max-width: 200px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
+        .truncate { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
         .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.25rem 0.65rem;
-            border-radius: 999px;
-            font-size: 0.74rem;
-            font-weight: 600;
-            border: 1px solid transparent;
-            white-space: nowrap;
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.25rem 0.65rem; border-radius: 999px;
+            font-size: 0.74rem; font-weight: 600; border: 1px solid transparent; white-space: nowrap;
         }
         .badge-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
         .badge-pendiente { background: var(--st-pendiente-bg); color: var(--st-pendiente-tx); border-color: var(--st-pendiente-bd); }
@@ -419,238 +232,102 @@
         .badge-derivado .badge-dot { background: var(--st-derivado-dot); }
 
         .dep-tag {
-            display: inline-block;
-            background: #f1f5f9;
-            border: 1px solid #e2e8f0;
-            color: #1e293b;
-            font-size: 0.73rem;
-            font-weight: 700;
-            padding: 0.2rem 0.55rem;
-            border-radius: 6px;
-            text-transform: uppercase;
+            display: inline-block; background: #f1f5f9; border: 1px solid #e2e8f0;
+            color: #1e293b; font-size: 0.73rem; font-weight: 700;
+            padding: 0.2rem 0.55rem; border-radius: 6px; text-transform: uppercase;
         }
         .dest-economia { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
         .dest-contaduria { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
 
-        .chip-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.3rem;
-            max-width: 360px;
-        }
-
+        .chip-list { display: flex; flex-wrap: wrap; gap: 0.3rem; max-width: 360px; }
         .chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            color: #0f172a;
-            font-size: 0.73rem;
-            font-weight: 700;
-            padding: 0.18rem 0.5rem;
-            border-radius: 6px;
-            white-space: nowrap;
-            cursor: pointer;
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a;
+            font-size: 0.73rem; font-weight: 700; padding: 0.18rem 0.5rem;
+            border-radius: 6px; white-space: nowrap; cursor: pointer;
         }
         .chip.alta { background: #ecfdf5; border-color: #86efac; color: #166534; }
         .chip.baja { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
         .chip.returned { box-shadow: inset 0 0 0 1px #16a34a; opacity: 0.92; }
-        .chip-check { font-size: 0.7rem; font-weight: 800; }
 
         .remito-builder {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 0.85rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
+            background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+            padding: 0.85rem; display: flex; flex-direction: column; gap: 0.65rem;
         }
-        .remito-add-row {
-            display: grid;
-            grid-template-columns: 120px 1fr auto;
-            gap: 0.5rem;
-            align-items: center;
-        }
-
-        .remito-manage-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.45rem;
-            max-height: 240px;
-            overflow-y: auto;
-        }
+        .remito-add-row { display: grid; grid-template-columns: 120px 1fr auto; gap: 0.5rem; align-items: center; }
+        .remito-manage-list { display: flex; flex-direction: column; gap: 0.45rem; max-height: 240px; overflow-y: auto; }
         .remito-manage-item {
-            display: grid;
-            grid-template-columns: 100px 92px 1fr auto;
-            gap: 0.5rem;
-            align-items: center;
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.45rem 0.6rem;
-            font-size: 0.8rem;
+            display: grid; grid-template-columns: 100px 92px 1fr auto; gap: 0.5rem;
+            align-items: center; background: #ffffff; border: 1px solid var(--border);
+            border-radius: 8px; padding: 0.45rem 0.6rem; font-size: 0.8rem;
         }
         .remito-manage-item input[type="date"] { padding: 0.3rem 0.45rem; font-size: 0.76rem; }
-        .remito-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 0.78rem;
-        }
-
+        .remito-toggle { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; cursor: pointer; font-size: 0.78rem; }
         .progress-mini { font-size: 0.74rem; font-weight: 700; color: #334155; }
 
-        .table-footer {
-            background: #f8fafc;
-            border-top: 1px solid var(--border);
-            padding: 0.7rem 1rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            font-size: 0.75rem;
-            color: var(--text-muted);
+        .sub-box {
+            background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+            padding: 0.95rem; display: flex; flex-direction: column; gap: 0.8rem;
         }
+        .sub-box.receptor { background: #eff6ff; border-color: #bfdbfe; }
+        .sub-box-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; color: #0f172a; letter-spacing: 0.04em; }
 
+        .table-footer {
+            background: #f8fafc; border-top: 1px solid var(--border);
+            padding: 0.7rem 1rem; display: flex; flex-wrap: wrap;
+            align-items: center; justify-content: space-between; gap: 0.5rem;
+            font-size: 0.75rem; color: var(--text-muted);
+        }
         .empty-state { padding: 3rem 1rem; text-align: center; color: #64748b; font-weight: 500; }
 
         .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(2px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            z-index: 50;
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(2px); display: none; align-items: center;
+            justify-content: center; padding: 1rem; z-index: 50;
         }
         .modal-backdrop.open { display: flex; }
-
         .modal {
-            background: var(--bg-card);
-            border-radius: 16px;
-            width: 100%;
-            max-width: 720px;
-            max-height: 92vh;
-            overflow-y: auto;
-            box-shadow: var(--shadow-lg);
+            background: var(--bg-card); border-radius: 16px; width: 100%;
+            max-width: 760px; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-lg);
         }
         .modal.sm { max-width: 400px; }
-
         .modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1.1rem 1.4rem;
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            background: #ffffff;
-            z-index: 2;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; background: #ffffff; z-index: 2;
         }
         .modal-header h2 { font-size: 1.05rem; font-weight: 700; }
         .modal-body { padding: 1.4rem; display: flex; flex-direction: column; gap: 1rem; }
-        .modal-footer {
-            display: flex;
-            justify-content: flex-end;
-            gap: 0.6rem;
-            padding-top: 0.85rem;
-            border-top: 1px solid var(--border);
-        }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 0.6rem; padding-top: 0.85rem; border-top: 1px solid var(--border); }
 
         .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
         .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
         .col-span-2 { grid-column: span 2; }
 
         .field label {
-            display: block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: #475569;
-            margin-bottom: 0.35rem;
+            display: block; font-size: 0.72rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.04em; color: #475569; margin-bottom: 0.35rem;
         }
-        .field-label-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 0.35rem;
-        }
+        .field-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.35rem; }
         .field-label-row label { margin-bottom: 0; }
-        .link-btn {
-            background: none;
-            border: none;
-            color: var(--primary);
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
+        .link-btn { background: none; border: none; color: var(--primary); font-size: 0.75rem; font-weight: 700; cursor: pointer; }
 
         .new-dep-box {
-            margin-top: 0.5rem;
-            padding: 0.75rem;
-            background: var(--primary-soft);
-            border: 1px solid #bfdbfe;
-            border-radius: 10px;
-            display: none;
-            flex-direction: column;
-            gap: 0.5rem;
+            margin-top: 0.5rem; padding: 0.75rem; background: var(--primary-soft);
+            border: 1px solid #bfdbfe; border-radius: 10px; display: none; gap: 0.5rem;
         }
         .new-dep-box.open { display: flex; }
-        .new-dep-row { display: flex; gap: 0.5rem; }
 
-        .dates-box {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 0.9rem;
-        }
-        .dates-box-title {
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #64748b;
-            margin-bottom: 0.65rem;
-        }
+        .dates-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem; }
+        .dates-box-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748b; margin-bottom: 0.65rem; }
 
-        #toast-container {
-            position: fixed;
-            bottom: 1rem;
-            right: 1rem;
-            z-index: 60;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            pointer-events: none;
-        }
-        .toast {
-            padding: 0.75rem 1rem;
-            border-radius: 10px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #ffffff;
-            box-shadow: var(--shadow-lg);
-            max-width: 340px;
-        }
+        #toast-container { position: fixed; bottom: 1rem; right: 1rem; z-index: 60; display: flex; flex-direction: column; gap: 0.5rem; pointer-events: none; }
+        .toast { padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.85rem; font-weight: 600; color: #ffffff; box-shadow: var(--shadow-lg); max-width: 340px; }
         .toast.success { background-color: #16a34a; }
         .toast.error { background-color: #dc2626; }
         .toast.info { background-color: #1e293b; }
 
-        footer {
-            text-align: center;
-            padding: 1rem;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border);
-            background: #ffffff;
-        }
+        footer { text-align: center; padding: 1rem; font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border); background: #ffffff; }
 
         @media (max-width: 640px) {
             .form-grid, .form-grid-3, .remito-add-row { grid-template-columns: 1fr; }
@@ -696,7 +373,8 @@
             </div>
 
             <nav class="tabs" role="tablist">
-                <button type="button" class="tab-btn active" data-tab="informes">Informes y Remitos</button>
+                <button type="button" class="tab-btn active" data-tab="informes">Remitos Alta</button>
+                <button type="button" class="tab-btn" data-tab="bajas">Remitos Bajas Definitivas y Transf. Internas</button>
                 <button type="button" class="tab-btn" data-tab="carpetas">Carpetas de Altas y Bajas</button>
             </nav>
         </div>
@@ -704,7 +382,7 @@
 
     <main>
         <div class="container">
-            <!-- MÓDULO 1: INFORMES Y REMITOS -->
+            <!-- SOLAPA 1: REMITOS ALTA -->
             <section id="section-informes" class="section-panel active">
                 <div class="kpi-grid">
                     <div class="kpi-card"><div><div class="kpi-label">Total Registros</div><div class="kpi-value" id="kpi-inf-total">0</div></div></div>
@@ -758,13 +436,70 @@
                         </table>
                     </div>
                     <div class="table-footer">
-                        <span id="count-informes">0 registros</span>
+                        <span id="count-informes">0 registros mostrados</span>
                         <span id="total-informes">Total mostrado: $ 0,00</span>
                     </div>
                 </div>
             </section>
 
-            <!-- MÓDULO 2: CARPETAS DE ALTAS Y BAJAS -->
+            <!-- SOLAPA 2: BAJAS Y TRANSFERENCIAS INTERNAS -->
+            <section id="section-bajas" class="section-panel">
+                <div class="kpi-grid">
+                    <div class="kpi-card"><div><div class="kpi-label">Total Movimientos</div><div class="kpi-value" id="kpi-baj-total">0</div></div></div>
+                    <div class="kpi-card amber"><div><div class="kpi-label">En Firma</div><div class="kpi-value" id="kpi-baj-firma">0</div></div></div>
+                    <div class="kpi-card green"><div><div class="kpi-label">Devueltos</div><div class="kpi-value" id="kpi-baj-devuelto">0</div></div></div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="filters-group">
+                        <div class="search-wrap">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="search-bajas" placeholder="Buscar por remito, dependencia o detalle del bien...">
+                        </div>
+                        <select id="filter-tipo-baj" class="filter-select">
+                            <option value="">Todos los tipos</option>
+                            <option value="BAJA_DEFINITIVA">Baja Definitiva</option>
+                            <option value="TRANSF_INTERNA">Transf. Interna</option>
+                        </select>
+                        <select id="filter-estado-baj" class="filter-select">
+                            <option value="">Todos los estados</option>
+                            <option value="firma">En firma</option>
+                            <option value="devuelto">Devuelto</option>
+                        </select>
+                    </div>
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-secondary" id="btn-export-baj-csv">Exportar CSV</button>
+                        <button type="button" class="btn btn-primary" id="btn-new-baja">+ Nuevo Movimiento</button>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="compact">
+                            <thead>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Remito(s)</th>
+                                    <th>Dependencia / Origen → Destino</th>
+                                    <th>Detalle del Bien</th>
+                                    <th class="text-right">Importe / Monto</th>
+                                    <th class="text-center">Salida Firma</th>
+                                    <th class="text-center">Vuelta Firma</th>
+                                    <th class="text-center">Estado</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-bajas"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <span id="count-bajas">0 movimientos mostrados</span>
+                        <span id="total-bajas">Total mostrado: $ 0,00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SOLAPA 3: CARPETAS DE ALTAS Y BAJAS -->
             <section id="section-carpetas" class="section-panel">
                 <div class="kpi-grid">
                     <div class="kpi-card"><div><div class="kpi-label">Total Carpetas</div><div class="kpi-value" id="kpi-car-total">0</div></div></div>
@@ -816,7 +551,7 @@
                         </table>
                     </div>
                     <div class="table-footer">
-                        <span id="count-carpetas">0 carpetas</span>
+                        <span id="count-carpetas">0 carpetas mostradas</span>
                         <span>Clic en un remito para marcar/desmarcar su vuelta</span>
                     </div>
                 </div>
@@ -824,11 +559,11 @@
         </div>
     </main>
 
-    <!-- MODAL INFORME -->
+    <!-- MODAL REMITO ALTA -->
     <div class="modal-backdrop" id="modal-informe">
         <div class="modal">
             <div class="modal-header">
-                <h2 id="modal-inf-title">Nuevo Informe de Recepción</h2>
+                <h2 id="modal-inf-title">Nuevo Remito Alta</h2>
                 <button type="button" class="btn-icon" data-close="modal-informe">&times;</button>
             </div>
             <form id="form-informe" class="modal-body">
@@ -849,10 +584,8 @@
                         </div>
                         <select id="inf-dependencia" required></select>
                         <div class="new-dep-box" id="new-dep-box">
-                            <div class="new-dep-row">
-                                <input type="text" id="new-dep-input" placeholder="Ej: SUBSEC. DE OBRAS" style="text-transform:uppercase;">
-                                <button type="button" class="btn btn-primary" id="btn-save-new-dep">Guardar</button>
-                            </div>
+                            <input type="text" id="new-dep-input" placeholder="Ej: SUBSEC. DE OBRAS" style="text-transform:uppercase;">
+                            <button type="button" class="btn btn-primary" id="btn-save-new-dep">Guardar</button>
                         </div>
                     </div>
                     <div class="field col-span-2">
@@ -875,6 +608,71 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-close="modal-informe">Cancelar</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL BAJAS Y TRANSFERENCIAS INTERNAS -->
+    <div class="modal-backdrop" id="modal-baja">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-baj-title">Nuevo Movimiento (Baja / Transferencia)</h2>
+                <button type="button" class="btn-icon" data-close="modal-baja">&times;</button>
+            </div>
+            <form id="form-baja" class="modal-body">
+                <input type="hidden" id="baj-id">
+                <div class="field">
+                    <label for="baj-tipo">Tipo de Movimiento *</label>
+                    <select id="baj-tipo" required>
+                        <option value="BAJA_DEFINITIVA">Baja Definitiva</option>
+                        <option value="TRANSF_INTERNA">Transf. Interna</option>
+                    </select>
+                </div>
+
+                <!-- BLOQUE BAJA DEFINITIVA -->
+                <div id="box-baja-definitiva" class="sub-box">
+                    <div class="sub-box-title">Datos de Baja Definitiva</div>
+                    <div class="form-grid">
+                        <div class="field"><label for="baj-remito">N° de Remito *</label><input type="text" id="baj-remito" placeholder="Ej: 512"></div>
+                        <div class="field"><label for="baj-dependencia">Dependencia *</label><select id="baj-dependencia"></select></div>
+                        <div class="field col-span-2"><label for="baj-detalle">Detalle del Bien *</label><input type="text" id="baj-detalle" placeholder="Descripción del bien dado de baja"></div>
+                        <div class="field"><label for="baj-importe">Importe (ARS)</label><input type="number" id="baj-importe" step="0.01" min="0" placeholder="0.00"></div>
+                        <div class="field"><label for="baj-salida">Fecha de Salida para la Firma</label><input type="date" id="baj-salida"></div>
+                        <div class="field col-span-2"><label for="baj-vuelta">Fecha de Vuelta del Área con las Firmas</label><input type="date" id="baj-vuelta"></div>
+                    </div>
+                </div>
+
+                <!-- BLOQUE TRANSFERENCIA INTERNA -->
+                <div id="box-transf-interna" style="display:none; flex-direction:column; gap:0.85rem;">
+                    <div class="sub-box">
+                        <div class="sub-box-title">Origen</div>
+                        <div class="form-grid">
+                            <div class="field"><label for="tr-ori-remito">N° de Remito *</label><input type="text" id="tr-ori-remito" placeholder="Ej: 801"></div>
+                            <div class="field"><label for="tr-ori-dep">Dependencia de Origen *</label><select id="tr-ori-dep"></select></div>
+                            <div class="field col-span-2"><label for="tr-ori-detalle">Detalle del Bien *</label><input type="text" id="tr-ori-detalle" placeholder="Descripción del bien transferido"></div>
+                            <div class="field"><label for="tr-ori-monto">Monto (ARS)</label><input type="number" id="tr-ori-monto" step="0.01" min="0" placeholder="0.00"></div>
+                            <div class="field"><label for="tr-ori-salida">Fecha de Salida para la Firma</label><input type="date" id="tr-ori-salida"></div>
+                            <div class="field col-span-2"><label for="tr-ori-vuelta">Fecha de Vuelta con la Firma</label><input type="date" id="tr-ori-vuelta"></div>
+                        </div>
+                    </div>
+
+                    <div class="sub-box receptor">
+                        <div class="sub-box-title">Parte Receptora</div>
+                        <div class="form-grid">
+                            <div class="field"><label for="tr-rec-remito">N° de Remito *</label><input type="text" id="tr-rec-remito" placeholder="Ej: 802"></div>
+                            <div class="field"><label for="tr-rec-dep">Dependencia de Destino *</label><select id="tr-rec-dep"></select></div>
+                            <div class="field col-span-2"><label for="tr-rec-detalle">Detalle del Bien *</label><input type="text" id="tr-rec-detalle" placeholder="Descripción recibida"></div>
+                            <div class="field"><label for="tr-rec-monto">Monto (ARS)</label><input type="number" id="tr-rec-monto" step="0.01" min="0" placeholder="0.00"></div>
+                            <div class="field"><label for="tr-rec-salida">Fecha de Salida para la Firma</label><input type="date" id="tr-rec-salida"></div>
+                            <div class="field col-span-2"><label for="tr-rec-regreso">Fecha de Regreso con la Firma</label><input type="date" id="tr-rec-regreso"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close="modal-baja">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Movimiento</button>
                 </div>
             </form>
         </div>
@@ -970,16 +768,11 @@
         }
 
         let informes = [];
+        let bajas = [];
         let carpetas = [];
         let dependencias = [
-            "SUBSEC. GOBIERNO",
-            "ECONOMIA",
-            "CONTADURIA",
-            "SALUD",
-            "DESARROLLO DE LA COMUNIDAD",
-            "OBRAS Y SERVICIOS PUBLICOS",
-            "COMPRAS",
-            "TESORERIA"
+            "SUBSEC. GOBIERNO", "ECONOMIA", "CONTADURIA", "SALUD",
+            "DESARROLLO DE LA COMUNIDAD", "OBRAS Y SERVICIOS PUBLICOS", "COMPRAS", "TESORERIA"
         ];
         let draftRemitos = [];
         let pendingDelete = null;
@@ -1022,6 +815,15 @@
             return { key: "pendiente", label: "En Patrimonio", cls: "badge-pendiente" };
         }
 
+        function getBajaEstado(item) {
+            const devuelto = item.tipo === "TRANSF_INTERNA"
+                ? Boolean(item.origen?.vuelta && item.receptor?.regreso)
+                : Boolean(item.vuelta);
+            return devuelto
+                ? { key: "devuelto", label: "Devuelto", cls: "badge-derivado" }
+                : { key: "firma", label: "En firma", cls: "badge-firma" };
+        }
+
         function normalizeRemitos(carpeta) {
             if (Array.isArray(carpeta.remitosDetalle) && carpeta.remitosDetalle.length) {
                 return carpeta.remitosDetalle.map(r => ({
@@ -1031,12 +833,8 @@
                     fechaRegreso: r.fechaRegreso || ""
                 })).filter(r => r.numero);
             }
-            const raw = String(carpeta.remitos || "");
-            return raw.split(",").map(n => n.trim()).filter(Boolean).map(numero => ({
-                numero,
-                tipo: "ALTA",
-                devuelto: Boolean(carpeta.regreso),
-                fechaRegreso: carpeta.regreso || ""
+            return String(carpeta.remitos || "").split(",").map(n => n.trim()).filter(Boolean).map(numero => ({
+                numero, tipo: "ALTA", devuelto: Boolean(carpeta.regreso), fechaRegreso: carpeta.regreso || ""
             }));
         }
 
@@ -1046,28 +844,27 @@
             const devueltos = items.filter(r => r.devuelto).length;
             const fechas = items.map(r => r.fechaRegreso).filter(Boolean).sort();
             const ultimoRegreso = fechas.length ? fechas[fechas.length - 1] : (carpeta.regreso || "");
-
             let estado = { key: "firma", label: "En firma", cls: "badge-firma" };
-            if (total > 0 && devueltos === total) {
-                estado = { key: "devuelta", label: "Devuelta", cls: "badge-derivado" };
-            } else if (devueltos > 0) {
-                estado = { key: "parcial", label: `Parcial (${devueltos}/${total})`, cls: "badge-parcial" };
-            }
+            if (total > 0 && devueltos === total) estado = { key: "devuelta", label: "Devuelta", cls: "badge-derivado" };
+            else if (devueltos > 0) estado = { key: "parcial", label: `Parcial (${devueltos}/${total})`, cls: "badge-parcial" };
             return { items, total, devueltos, ultimoRegreso, estado };
         }
 
         function renderDependencias(selectedVal = "") {
             const sorted = [...new Set(dependencias.map(d => d.trim().toUpperCase()).filter(Boolean))].sort();
             dependencias = sorted;
+            const opts = sorted.map(d => `<option value="${d}">${d}</option>`).join("");
 
-            const selModal = $("inf-dependencia");
-            const curModal = selectedVal || selModal.value;
-            selModal.innerHTML = sorted.map(d => `<option value="${d}">${d}</option>`).join("");
-            if (curModal && sorted.includes(curModal)) selModal.value = curModal;
+            ["inf-dependencia", "baj-dependencia", "tr-ori-dep", "tr-rec-dep"].forEach(id => {
+                const sel = $(id);
+                const cur = id === "inf-dependencia" && selectedVal ? selectedVal : sel.value;
+                sel.innerHTML = opts;
+                if (cur && sorted.includes(cur)) sel.value = cur;
+            });
 
             const selFilter = $("filter-dep-inf");
             const curFilter = selFilter.value;
-            selFilter.innerHTML = `<option value="">Todas las dependencias</option>` + sorted.map(d => `<option value="${d}">${d}</option>`).join("");
+            selFilter.innerHTML = `<option value="">Todas las dependencias</option>` + opts;
             if (curFilter && sorted.includes(curFilter)) selFilter.value = curFilter;
         }
 
@@ -1076,34 +873,27 @@
             const fEst = $("filter-estado-inf").value;
             const fDep = $("filter-dep-inf").value;
 
-            let cTotal = informes.length, cPen = 0, cFir = 0, cLis = 0, cDer = 0;
+            let cPen = 0, cFir = 0, cLis = 0, cDer = 0;
             informes.forEach(i => {
-                const st = getInformeEstado(i).key;
-                if (st === "pendiente") cPen++;
-                else if (st === "firma") cFir++;
-                else if (st === "listo") cLis++;
-                else if (st === "derivado") cDer++;
+                const k = getInformeEstado(i).key;
+                if (k === "pendiente") cPen++; else if (k === "firma") cFir++; else if (k === "listo") cLis++; else cDer++;
             });
-            $("kpi-inf-total").textContent = cTotal;
+            $("kpi-inf-total").textContent = informes.length;
             $("kpi-inf-pendiente").textContent = cPen;
             $("kpi-inf-firma").textContent = cFir;
             $("kpi-inf-listo").textContent = cLis;
             $("kpi-inf-derivado").textContent = cDer;
 
             const filtered = informes.filter(i => {
-                const st = getInformeEstado(i).key;
-                if (fEst && st !== fEst) return false;
+                if (fEst && getInformeEstado(i).key !== fEst) return false;
                 if (fDep && i.dependencia !== fDep) return false;
-                if (q) {
-                    const txt = `${i.numero} ${i.remito} ${i.dependencia} ${i.detalle}`.toLowerCase();
-                    if (!txt.includes(q)) return false;
-                }
+                if (q && !`${i.numero} ${i.remito} ${i.dependencia} ${i.detalle}`.toLowerCase().includes(q)) return false;
                 return true;
             });
 
             const tbody = $("tbody-informes");
             if (!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="10" class="empty-state">No hay informes ni remitos para mostrar.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="10" class="empty-state">No hay remitos de alta para mostrar.</td></tr>`;
             } else {
                 tbody.innerHTML = filtered.map(i => {
                     const st = getInformeEstado(i);
@@ -1118,16 +908,76 @@
                         <td class="text-center nowrap">${formatDate(i.pase)}</td>
                         <td class="text-center"><span class="badge ${st.cls}"><span class="badge-dot"></span>${st.label}</span></td>
                         <td class="text-center nowrap">
-                            <button class="btn-icon edit" title="Editar" onclick="editInforme('${i.id}')">✎</button>
-                            <button class="btn-icon delete" title="Eliminar" onclick="askDelete('informes', '${i.id}')">🗑</button>
+                            <button class="btn-icon edit" onclick="editInforme('${i.id}')">✎</button>
+                            <button class="btn-icon delete" onclick="askDelete('informes', '${i.id}')">🗑</button>
                         </td>
                     </tr>`;
                 }).join("");
             }
-
             const totalMonto = filtered.reduce((acc, i) => acc + (parseFloat(i.importe) || 0), 0);
             $("count-informes").textContent = `${filtered.length} registros mostrados`;
             $("total-informes").textContent = `Total mostrado: ${formatMoney(totalMonto)}`;
+        }
+
+        function renderBajas() {
+            const q = $("search-bajas").value.trim().toLowerCase();
+            const fTipo = $("filter-tipo-baj").value;
+            const fEst = $("filter-estado-baj").value;
+
+            let cFir = 0, cDev = 0;
+            bajas.forEach(b => getBajaEstado(b).key === "devuelto" ? cDev++ : cFir++);
+            $("kpi-baj-total").textContent = bajas.length;
+            $("kpi-baj-firma").textContent = cFir;
+            $("kpi-baj-devuelto").textContent = cDev;
+
+            const filtered = bajas.filter(b => {
+                if (fTipo && b.tipo !== fTipo) return false;
+                if (fEst && getBajaEstado(b).key !== fEst) return false;
+                if (q) {
+                    const txt = b.tipo === "TRANSF_INTERNA"
+                        ? `${b.origen?.remito} ${b.origen?.dependencia} ${b.origen?.detalle} ${b.receptor?.remito} ${b.receptor?.dependencia} ${b.receptor?.detalle}`
+                        : `${b.remito} ${b.dependencia} ${b.detalle}`;
+                    if (!txt.toLowerCase().includes(q)) return false;
+                }
+                return true;
+            });
+
+            const tbody = $("tbody-bajas");
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="9" class="empty-state">No hay bajas ni transferencias internas registradas.</td></tr>`;
+            } else {
+                tbody.innerHTML = filtered.map(b => {
+                    const st = getBajaEstado(b);
+                    const isTr = b.tipo === "TRANSF_INTERNA";
+                    const tipoLabel = isTr ? "Transf. Interna" : "Baja Definitiva";
+                    const remitosTxt = isTr ? `O: ${b.origen?.remito || "—"} / R: ${b.receptor?.remito || "—"}` : (b.remito || "—");
+                    const depTxt = isTr ? `${b.origen?.dependencia || "—"} → ${b.receptor?.dependencia || "—"}` : (b.dependencia || "—");
+                    const detTxt = isTr ? `${b.origen?.detalle || ""} | ${b.receptor?.detalle || ""}` : (b.detalle || "");
+                    const monto = isTr ? Math.max(parseFloat(b.origen?.monto) || 0, parseFloat(b.receptor?.monto) || 0) : (parseFloat(b.importe) || 0);
+                    const salida = isTr ? b.origen?.salida : b.salida;
+                    const vuelta = isTr ? (b.receptor?.regreso || b.origen?.vuelta) : b.vuelta;
+
+                    return `<tr>
+                        <td class="nowrap"><span class="dep-tag ${isTr ? "dest-contaduria" : "dest-economia"}">${tipoLabel}</span></td>
+                        <td class="nowrap"><strong>${remitosTxt}</strong></td>
+                        <td><span class="dep-tag">${depTxt}</span></td>
+                        <td class="truncate" title="${detTxt}">${detTxt}</td>
+                        <td class="text-right nowrap">${formatMoney(monto)}</td>
+                        <td class="text-center nowrap">${formatDate(salida)}</td>
+                        <td class="text-center nowrap">${formatDate(vuelta)}</td>
+                        <td class="text-center"><span class="badge ${st.cls}"><span class="badge-dot"></span>${st.label}</span></td>
+                        <td class="text-center nowrap">
+                            <button class="btn-icon edit" onclick="editBaja('${b.id}')">✎</button>
+                            <button class="btn-icon delete" onclick="askDelete('bajas_transferencias', '${b.id}')">🗑</button>
+                        </td>
+                    </tr>`;
+                }).join("");
+            }
+            const totalMonto = filtered.reduce((acc, b) => acc + (b.tipo === "TRANSF_INTERNA"
+                ? Math.max(parseFloat(b.origen?.monto) || 0, parseFloat(b.receptor?.monto) || 0)
+                : (parseFloat(b.importe) || 0)), 0);
+            $("count-bajas").textContent = `${filtered.length} movimientos mostrados`;
+            $("total-bajas").textContent = `Total mostrado: ${formatMoney(totalMonto)}`;
         }
 
         function renderCarpetas() {
@@ -1135,16 +985,12 @@
             const fDes = $("filter-destino-car").value;
             const fEst = $("filter-estado-car").value;
 
-            let cTot = carpetas.length, cFir = 0, cPar = 0, cDev = 0;
+            let cFir = 0, cPar = 0, cDev = 0;
             const enriched = carpetas.map(c => ({ raw: c, res: getCarpetaResumen(c) }));
-
             enriched.forEach(({ res }) => {
-                if (res.estado.key === "devuelta") cDev++;
-                else if (res.estado.key === "parcial") cPar++;
-                else cFir++;
+                if (res.estado.key === "devuelta") cDev++; else if (res.estado.key === "parcial") cPar++; else cFir++;
             });
-
-            $("kpi-car-total").textContent = cTot;
+            $("kpi-car-total").textContent = carpetas.length;
             $("kpi-car-firma").textContent = cFir;
             $("kpi-car-parcial").textContent = cPar;
             $("kpi-car-devuelta").textContent = cDev;
@@ -1154,8 +1000,7 @@
                 if (fEst && res.estado.key !== fEst) return false;
                 if (q) {
                     const remTxt = res.items.map(r => `${r.numero} ${r.tipo}`).join(" ");
-                    const txt = `${remTxt} ${raw.obs || ""} ${raw.destino}`.toLowerCase();
-                    if (!txt.includes(q)) return false;
+                    if (!`${remTxt} ${raw.obs || ""} ${raw.destino}`.toLowerCase().includes(q)) return false;
                 }
                 return true;
             });
@@ -1168,9 +1013,7 @@
                     const chips = res.items.map((r, idx) => {
                         const cls = `${r.tipo === "BAJA" ? "baja" : "alta"} ${r.devuelto ? "returned" : ""}`;
                         const mark = r.devuelto ? `✓ ${formatDate(r.fechaRegreso)}` : "pend.";
-                        return `<span class="chip ${cls}" title="Clic para registrar o quitar vuelta" onclick="toggleCarpetaRemito('${raw.id}', ${idx})">
-                            ${r.numero} · ${r.tipo} <span class="chip-check">[${mark}]</span>
-                        </span>`;
+                        return `<span class="chip ${cls}" onclick="toggleCarpetaRemito('${raw.id}', ${idx})">${r.numero} · ${r.tipo} [${mark}]</span>`;
                     }).join("");
                     const destCls = raw.destino === "ECONOMIA" ? "dest-economia" : "dest-contaduria";
                     return `<tr>
@@ -1182,8 +1025,8 @@
                         <td class="truncate" title="${raw.obs || ""}">${raw.obs || "—"}</td>
                         <td class="text-center"><span class="badge ${res.estado.cls}"><span class="badge-dot"></span>${res.estado.label}</span></td>
                         <td class="text-center nowrap">
-                            <button class="btn-icon edit" title="Gestionar vuelta y editar" onclick="editCarpeta('${raw.id}')">✎</button>
-                            <button class="btn-icon delete" title="Eliminar" onclick="askDelete('carpetas', '${raw.id}')">🗑</button>
+                            <button class="btn-icon edit" onclick="editCarpeta('${raw.id}')">✎</button>
+                            <button class="btn-icon delete" onclick="askDelete('carpetas', '${raw.id}')">🗑</button>
                         </td>
                     </tr>`;
                 }).join("");
@@ -1195,12 +1038,10 @@
             const list = $("car-remitos-list");
             const devCount = draftRemitos.filter(r => r.devuelto).length;
             $("car-progress-label").textContent = `${devCount} / ${draftRemitos.length} devueltos`;
-
             if (!draftRemitos.length) {
-                list.innerHTML = `<div class="empty-state" style="padding:1rem;">Agregá al menos un número de remito indicando si es ALTA o BAJA.</div>`;
+                list.innerHTML = `<div class="empty-state" style="padding:1rem;">Agregá al menos un remito indicando ALTA o BAJA.</div>`;
                 return;
             }
-
             list.innerHTML = draftRemitos.map((r, idx) => `
                 <div class="remito-manage-item">
                     <div><strong>#${r.numero}</strong></div>
@@ -1212,12 +1053,11 @@
                     </div>
                     <div style="display:flex;align-items:center;gap:0.45rem;">
                         <label class="remito-toggle">
-                            <input type="checkbox" ${r.devuelto ? "checked" : ""} onchange="updateDraftRemito(${idx}, 'devuelto', this.checked)">
-                            Volvió
+                            <input type="checkbox" ${r.devuelto ? "checked" : ""} onchange="updateDraftRemito(${idx}, 'devuelto', this.checked)"> Volvió
                         </label>
-                        <input type="date" value="${r.fechaRegreso || ""}" onchange="updateDraftRemito(${idx}, 'fechaRegreso', this.value)" title="Fecha de regreso">
+                        <input type="date" value="${r.fechaRegreso || ""}" onchange="updateDraftRemito(${idx}, 'fechaRegreso', this.value)">
                     </div>
-                    <button type="button" class="btn-icon delete" title="Quitar remito" onclick="removeDraftRemito(${idx})">✕</button>
+                    <button type="button" class="btn-icon delete" onclick="removeDraftRemito(${idx})">✕</button>
                 </div>
             `).join("");
         }
@@ -1227,21 +1067,15 @@
             if (!item) return;
             if (field === "devuelto") {
                 item.devuelto = Boolean(val);
-                if (item.devuelto && !item.fechaRegreso) item.fechaRegreso = todayISO();
-                if (!item.devuelto) item.fechaRegreso = "";
+                item.fechaRegreso = item.devuelto ? (item.fechaRegreso || todayISO()) : "";
             } else if (field === "fechaRegreso") {
                 item.fechaRegreso = val;
                 item.devuelto = Boolean(val);
-            } else {
-                item[field] = val;
-            }
+            } else item[field] = val;
             renderDraftRemitos();
         };
 
-        window.removeDraftRemito = (idx) => {
-            draftRemitos.splice(idx, 1);
-            renderDraftRemitos();
-        };
+        window.removeDraftRemito = (idx) => { draftRemitos.splice(idx, 1); renderDraftRemitos(); };
 
         window.toggleCarpetaRemito = async (carpetaId, remitoIdx) => {
             const carpeta = carpetas.find(c => c.id === carpetaId);
@@ -1249,10 +1083,8 @@
             const items = normalizeRemitos(carpeta);
             const target = items[remitoIdx];
             if (!target) return;
-
             target.devuelto = !target.devuelto;
             target.fechaRegreso = target.devuelto ? todayISO() : "";
-
             const fechas = items.map(r => r.fechaRegreso).filter(Boolean).sort();
             try {
                 await db.collection("carpetas").doc(carpetaId).update({
@@ -1260,7 +1092,7 @@
                     remitos: items.map(r => r.numero).join(", "),
                     regreso: items.every(r => r.devuelto) ? (fechas[fechas.length - 1] || todayISO()) : ""
                 });
-                toast(target.devuelto ? `Remito #${target.numero} marcado como devuelto` : `Remito #${target.numero} volvió a pendiente`, "info");
+                toast(`Remito #${target.numero} actualizado`, "info");
             } catch (err) {
                 toast("Error al actualizar vuelta: " + err.message, "error");
             }
@@ -1274,7 +1106,12 @@
             }, err => {
                 console.error(err);
                 setCloudStatus("error", "Error de permisos");
-                toast("Revisá las Reglas de Firestore (permitir lectura/escritura)", "error");
+                toast("Revisá las Reglas de Firestore", "error");
+            });
+
+            db.collection("bajas_transferencias").orderBy("createdAt", "desc").onSnapshot(snap => {
+                bajas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderBajas();
             });
 
             db.collection("carpetas").orderBy("createdAt", "desc").onSnapshot(snap => {
@@ -1283,15 +1120,15 @@
             });
 
             db.collection("config").doc("dependencias").onSnapshot(doc => {
-                if (doc.exists && Array.isArray(doc.data().lista)) {
-                    dependencias = doc.data().lista;
-                }
+                if (doc.exists && Array.isArray(doc.data().lista)) dependencias = doc.data().lista;
                 renderDependencias();
             });
         } else {
             setCloudStatus("error", "Sin conexión");
+            renderInformes(); renderBajas(); renderCarpetas(); renderDependencias();
         }
 
+        // Tabs
         document.querySelectorAll(".tab-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -1305,203 +1142,217 @@
             btn.addEventListener("click", () => $(btn.dataset.close).classList.remove("open"));
         });
 
+        // Modal Remitos Alta
         $("btn-new-informe").addEventListener("click", () => {
-            $("form-informe").reset();
-            $("inf-id").value = "";
-            $("modal-inf-title").textContent = "Nuevo Informe de Recepción";
+            $("form-informe").reset(); $("inf-id").value = "";
+            $("modal-inf-title").textContent = "Nuevo Remito Alta";
             $("new-dep-box").classList.remove("open");
-            renderDependencias();
-            $("modal-informe").classList.add("open");
+            renderDependencias(); $("modal-informe").classList.add("open");
         });
-
-        $("btn-toggle-new-dep").addEventListener("click", () => {
-            $("new-dep-box").classList.toggle("open");
-            $("new-dep-input").focus();
-        });
-
+        $("btn-toggle-new-dep").addEventListener("click", () => { $("new-dep-box").classList.toggle("open"); $("new-dep-input").focus(); });
         $("btn-save-new-dep").addEventListener("click", async () => {
             const val = $("new-dep-input").value.trim().toUpperCase();
             if (!val) return;
             if (!dependencias.includes(val)) {
                 dependencias.push(val);
-                if (useCloud) {
-                    await db.collection("config").doc("dependencias").set({ lista: dependencias }, { merge: true });
-                }
+                if (useCloud) await db.collection("config").doc("dependencias").set({ lista: dependencias }, { merge: true });
             }
-            renderDependencias(val);
-            $("new-dep-input").value = "";
-            $("new-dep-box").classList.remove("open");
+            renderDependencias(val); $("new-dep-input").value = ""; $("new-dep-box").classList.remove("open");
             toast("Dependencia agregada: " + val, "success");
         });
-
         $("form-informe").addEventListener("submit", async (e) => {
             e.preventDefault();
             const id = $("inf-id").value;
             const data = {
-                numero: $("inf-numero").value.trim(),
-                remito: $("inf-remito").value.trim(),
-                dependencia: $("inf-dependencia").value.trim().toUpperCase(),
-                detalle: $("inf-detalle").value.trim(),
-                importe: parseFloat($("inf-importe").value) || 0,
-                salida: $("inf-salida").value,
-                entrada: $("inf-entrada").value,
-                pase: $("inf-pase").value
+                numero: $("inf-numero").value.trim(), remito: $("inf-remito").value.trim(),
+                dependencia: $("inf-dependencia").value.trim().toUpperCase(), detalle: $("inf-detalle").value.trim(),
+                importe: parseFloat($("inf-importe").value) || 0, salida: $("inf-salida").value,
+                entrada: $("inf-entrada").value, pase: $("inf-pase").value
             };
             try {
-                if (id) {
-                    await db.collection("informes").doc(id).update(data);
-                    toast("Registro actualizado", "success");
-                } else {
-                    data.createdAt = Date.now();
-                    await db.collection("informes").add(data);
-                    toast("Registro guardado en la nube", "success");
-                }
+                if (id) await db.collection("informes").doc(id).update(data);
+                else { data.createdAt = Date.now(); await db.collection("informes").add(data); }
                 $("modal-informe").classList.remove("open");
-            } catch (err) {
-                toast("Error al guardar: " + err.message, "error");
-            }
+                toast("Remito Alta guardado", "success");
+            } catch (err) { toast("Error: " + err.message, "error"); }
         });
-
         window.editInforme = (id) => {
             const item = informes.find(i => i.id === id);
             if (!item) return;
-            $("inf-id").value = item.id;
-            $("inf-numero").value = item.numero || "";
-            $("inf-remito").value = item.remito || "";
-            renderDependencias(item.dependencia);
-            $("inf-detalle").value = item.detalle || "";
-            $("inf-importe").value = item.importe || "";
-            $("inf-salida").value = item.salida || "";
-            $("inf-entrada").value = item.entrada || "";
-            $("inf-pase").value = item.pase || "";
-            $("modal-inf-title").textContent = "Editar Informe #" + item.numero;
+            $("inf-id").value = item.id; $("inf-numero").value = item.numero || ""; $("inf-remito").value = item.remito || "";
+            renderDependencias(item.dependencia); $("inf-detalle").value = item.detalle || ""; $("inf-importe").value = item.importe || "";
+            $("inf-salida").value = item.salida || ""; $("inf-entrada").value = item.entrada || ""; $("inf-pase").value = item.pase || "";
+            $("modal-inf-title").textContent = "Editar Remito Alta #" + item.numero;
             $("modal-informe").classList.add("open");
         };
 
-        $("btn-new-carpeta").addEventListener("click", () => {
-            $("form-carpeta").reset();
-            $("car-id").value = "";
-            $("car-envio").value = todayISO();
-            draftRemitos = [];
-            $("modal-car-title").textContent = "Nueva Carpeta de Altas y Bajas";
-            renderDraftRemitos();
-            $("modal-carpeta").classList.add("open");
+        // Modal Bajas y Transferencias
+        function toggleBajaFields() {
+            const isTr = $("baj-tipo").value === "TRANSF_INTERNA";
+            $("box-baja-definitiva").style.display = isTr ? "none" : "flex";
+            $("box-transf-interna").style.display = isTr ? "flex" : "none";
+        }
+        $("baj-tipo").addEventListener("change", toggleBajaFields);
+
+        $("btn-new-baja").addEventListener("click", () => {
+            $("form-baja").reset(); $("baj-id").value = "";
+            $("baj-tipo").value = "BAJA_DEFINITIVA";
+            toggleBajaFields(); renderDependencias();
+            $("modal-baj-title").textContent = "Nuevo Movimiento (Baja / Transferencia)";
+            $("modal-baja").classList.add("open");
         });
 
+        $("form-baja").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const id = $("baj-id").value;
+            const tipo = $("baj-tipo").value;
+            const data = tipo === "TRANSF_INTERNA"
+                ? {
+                    tipo,
+                    origen: {
+                        remito: $("tr-ori-remito").value.trim(), dependencia: $("tr-ori-dep").value,
+                        detalle: $("tr-ori-detalle").value.trim(), monto: parseFloat($("tr-ori-monto").value) || 0,
+                        salida: $("tr-ori-salida").value, vuelta: $("tr-ori-vuelta").value
+                    },
+                    receptor: {
+                        remito: $("tr-rec-remito").value.trim(), dependencia: $("tr-rec-dep").value,
+                        detalle: $("tr-rec-detalle").value.trim(), monto: parseFloat($("tr-rec-monto").value) || 0,
+                        salida: $("tr-rec-salida").value, regreso: $("tr-rec-regreso").value
+                    }
+                }
+                : {
+                    tipo,
+                    remito: $("baj-remito").value.trim(), dependencia: $("baj-dependencia").value,
+                    detalle: $("baj-detalle").value.trim(), importe: parseFloat($("baj-importe").value) || 0,
+                    salida: $("baj-salida").value, vuelta: $("baj-vuelta").value
+                };
+            try {
+                if (id) await db.collection("bajas_transferencias").doc(id).update(data);
+                else { data.createdAt = Date.now(); await db.collection("bajas_transferencias").add(data); }
+                $("modal-baja").classList.remove("open");
+                toast("Movimiento guardado", "success");
+            } catch (err) { toast("Error: " + err.message, "error"); }
+        });
+
+        window.editBaja = (id) => {
+            const b = bajas.find(x => x.id === id);
+            if (!b) return;
+            $("baj-id").value = b.id;
+            $("baj-tipo").value = b.tipo || "BAJA_DEFINITIVA";
+            toggleBajaFields(); renderDependencias();
+            if (b.tipo === "TRANSF_INTERNA") {
+                $("tr-ori-remito").value = b.origen?.remito || ""; $("tr-ori-dep").value = b.origen?.dependencia || "";
+                $("tr-ori-detalle").value = b.origen?.detalle || ""; $("tr-ori-monto").value = b.origen?.monto || "";
+                $("tr-ori-salida").value = b.origen?.salida || ""; $("tr-ori-vuelta").value = b.origen?.vuelta || "";
+                $("tr-rec-remito").value = b.receptor?.remito || ""; $("tr-rec-dep").value = b.receptor?.dependencia || "";
+                $("tr-rec-detalle").value = b.receptor?.detalle || ""; $("tr-rec-monto").value = b.receptor?.monto || "";
+                $("tr-rec-salida").value = b.receptor?.salida || ""; $("tr-rec-regreso").value = b.receptor?.regreso || "";
+            } else {
+                $("baj-remito").value = b.remito || ""; $("baj-dependencia").value = b.dependencia || "";
+                $("baj-detalle").value = b.detalle || ""; $("baj-importe").value = b.importe || "";
+                $("baj-salida").value = b.salida || ""; $("baj-vuelta").value = b.vuelta || "";
+            }
+            $("modal-baj-title").textContent = "Editar Movimiento";
+            $("modal-baja").classList.add("open");
+        };
+
+        // Modal Carpetas
+        $("btn-new-carpeta").addEventListener("click", () => {
+            $("form-carpeta").reset(); $("car-id").value = ""; $("car-envio").value = todayISO();
+            draftRemitos = []; $("modal-car-title").textContent = "Nueva Carpeta de Altas y Bajas";
+            renderDraftRemitos(); $("modal-carpeta").classList.add("open");
+        });
         $("btn-add-remito").addEventListener("click", () => {
             const tipo = $("car-new-tipo").value === "BAJA" ? "BAJA" : "ALTA";
             const nums = $("car-new-numeros").value.split(",").map(s => s.trim()).filter(Boolean);
             if (!nums.length) return;
-            nums.forEach(numero => {
-                draftRemitos.push({ numero, tipo, devuelto: false, fechaRegreso: "" });
-            });
-            $("car-new-numeros").value = "";
-            renderDraftRemitos();
+            nums.forEach(numero => draftRemitos.push({ numero, tipo, devuelto: false, fechaRegreso: "" }));
+            $("car-new-numeros").value = ""; renderDraftRemitos();
         });
-
         $("form-carpeta").addEventListener("submit", async (e) => {
             e.preventDefault();
             const pendingNum = $("car-new-numeros").value.trim();
             if (pendingNum) {
                 const tipo = $("car-new-tipo").value === "BAJA" ? "BAJA" : "ALTA";
-                pendingNum.split(",").map(s => s.trim()).filter(Boolean).forEach(numero => {
-                    draftRemitos.push({ numero, tipo, devuelto: false, fechaRegreso: "" });
-                });
+                pendingNum.split(",").map(s => s.trim()).filter(Boolean).forEach(numero => draftRemitos.push({ numero, tipo, devuelto: false, fechaRegreso: "" }));
                 $("car-new-numeros").value = "";
             }
-            if (!draftRemitos.length) {
-                toast("Agregá al menos un remito a la carpeta", "error");
-                return;
-            }
-
+            if (!draftRemitos.length) { toast("Agregá al menos un remito", "error"); return; }
             const id = $("car-id").value;
             const fechas = draftRemitos.map(r => r.fechaRegreso).filter(Boolean).sort();
             const data = {
-                destino: $("car-destino").value,
-                envio: $("car-envio").value,
-                remitosDetalle: draftRemitos,
-                remitos: draftRemitos.map(r => r.numero).join(", "),
+                destino: $("car-destino").value, envio: $("car-envio").value,
+                remitosDetalle: draftRemitos, remitos: draftRemitos.map(r => r.numero).join(", "),
                 regreso: draftRemitos.every(r => r.devuelto) ? (fechas[fechas.length - 1] || todayISO()) : "",
                 obs: $("car-obs").value.trim()
             };
-
             try {
-                if (id) {
-                    await db.collection("carpetas").doc(id).update(data);
-                    toast("Carpeta actualizada", "success");
-                } else {
-                    data.createdAt = Date.now();
-                    await db.collection("carpetas").add(data);
-                    toast("Carpeta guardada en la nube", "success");
-                }
+                if (id) await db.collection("carpetas").doc(id).update(data);
+                else { data.createdAt = Date.now(); await db.collection("carpetas").add(data); }
                 $("modal-carpeta").classList.remove("open");
-            } catch (err) {
-                toast("Error al guardar: " + err.message, "error");
-            }
+                toast("Carpeta guardada", "success");
+            } catch (err) { toast("Error: " + err.message, "error"); }
         });
-
         window.editCarpeta = (id) => {
             const item = carpetas.find(c => c.id === id);
             if (!item) return;
-            $("car-id").value = item.id;
-            $("car-destino").value = item.destino || "ECONOMIA";
-            $("car-envio").value = item.envio || "";
-            $("car-obs").value = item.obs || "";
+            $("car-id").value = item.id; $("car-destino").value = item.destino || "ECONOMIA";
+            $("car-envio").value = item.envio || ""; $("car-obs").value = item.obs || "";
             draftRemitos = normalizeRemitos(item);
             $("modal-car-title").textContent = "Gestionar Carpeta y Devoluciones";
-            renderDraftRemitos();
-            $("modal-carpeta").classList.add("open");
+            renderDraftRemitos(); $("modal-carpeta").classList.add("open");
         };
 
-        window.askDelete = (col, id) => {
-            pendingDelete = { col, id };
-            $("modal-confirm").classList.add("open");
-        };
-
+        // Eliminar
+        window.askDelete = (col, id) => { pendingDelete = { col, id }; $("modal-confirm").classList.add("open"); };
         $("btn-confirm-delete").addEventListener("click", async () => {
             if (!pendingDelete) return;
             try {
                 await db.collection(pendingDelete.col).doc(pendingDelete.id).delete();
                 toast("Eliminado correctamente", "success");
-            } catch (err) {
-                toast("Error al eliminar: " + err.message, "error");
-            }
-            pendingDelete = null;
-            $("modal-confirm").classList.remove("open");
+            } catch (err) { toast("Error: " + err.message, "error"); }
+            pendingDelete = null; $("modal-confirm").classList.remove("open");
         });
 
+        // Filtros
         ["search-informes", "filter-estado-inf", "filter-dep-inf"].forEach(id => $(id).addEventListener("input", renderInformes));
+        ["search-bajas", "filter-tipo-baj", "filter-estado-baj"].forEach(id => $(id).addEventListener("input", renderBajas));
         ["search-carpetas", "filter-destino-car", "filter-estado-car"].forEach(id => $(id).addEventListener("input", renderCarpetas));
 
+        // Exportar / Importar
         function downloadFile(content, filename, type) {
             const blob = new Blob([content], { type });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
-            a.href = url;
-            a.download = filename;
-            a.click();
-            URL.revokeObjectURL(url);
+            a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
         }
 
         $("btn-export-inf-csv").addEventListener("click", () => {
             const rows = [["INF_RECEPCION", "REMITO", "DEPENDENCIA", "DETALLE", "IMPORTE", "SALIDA", "ENTRADA", "PASE", "ESTADO"]];
             informes.forEach(i => rows.push([i.numero, i.remito, i.dependencia, i.detalle, i.importe, i.salida, i.entrada, i.pase, getInformeEstado(i).label]));
-            const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
-            downloadFile("\uFEFF" + csv, "patrimonio_informes.csv", "text/csv;charset=utf-8;");
+            downloadFile("\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n"), "remitos_alta.csv", "text/csv;charset=utf-8;");
+        });
+
+        $("btn-export-baj-csv").addEventListener("click", () => {
+            const rows = [["TIPO", "REMITO_ORIGEN", "DEP_ORIGEN", "DETALLE_ORIGEN", "MONTO_ORIGEN", "SALIDA_ORIGEN", "VUELTA_ORIGEN", "REMITO_RECEPTOR", "DEP_RECEPTOR", "DETALLE_RECEPTOR", "MONTO_RECEPTOR", "SALIDA_RECEPTOR", "REGRESO_RECEPTOR", "ESTADO"]];
+            bajas.forEach(b => {
+                if (b.tipo === "TRANSF_INTERNA") {
+                    rows.push(["Transf. Interna", b.origen?.remito, b.origen?.dependencia, b.origen?.detalle, b.origen?.monto, b.origen?.salida, b.origen?.vuelta, b.receptor?.remito, b.receptor?.dependencia, b.receptor?.detalle, b.receptor?.monto, b.receptor?.salida, b.receptor?.regreso, getBajaEstado(b).label]);
+                } else {
+                    rows.push(["Baja Definitiva", b.remito, b.dependencia, b.detalle, b.importe, b.salida, b.vuelta, "", "", "", "", "", "", getBajaEstado(b).label]);
+                }
+            });
+            downloadFile("\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n"), "bajas_y_transferencias.csv", "text/csv;charset=utf-8;");
         });
 
         $("btn-export-car-csv").addEventListener("click", () => {
             const rows = [["DESTINO", "REMITO", "TIPO", "DEVUELTO", "FECHA_REGRESO", "FECHA_ENVIO", "OBSERVACIONES"]];
-            carpetas.forEach(c => {
-                const items = normalizeRemitos(c);
-                items.forEach(r => rows.push([c.destino, r.numero, r.tipo, r.devuelto ? "SI" : "NO", r.fechaRegreso, c.envio, c.obs]));
-            });
-            const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
-            downloadFile("\uFEFF" + csv, "patrimonio_carpetas_detalle.csv", "text/csv;charset=utf-8;");
+            carpetas.forEach(c => normalizeRemitos(c).forEach(r => rows.push([c.destino, r.numero, r.tipo, r.devuelto ? "SI" : "NO", r.fechaRegreso, c.envio, c.obs])));
+            downloadFile("\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n"), "carpetas_detalle.csv", "text/csv;charset=utf-8;");
         });
 
         $("btn-export-json").addEventListener("click", () => {
-            downloadFile(JSON.stringify({ informes, carpetas, dependencias }, null, 2), "respaldo_patrimonio.json", "application/json");
+            downloadFile(JSON.stringify({ informes, bajas, carpetas, dependencias }, null, 2), "respaldo_patrimonio.json", "application/json");
         });
 
         $("btn-import-json").addEventListener("click", () => $("import-json-input").click());
@@ -1512,25 +1363,12 @@
             reader.onload = async (ev) => {
                 try {
                     const data = JSON.parse(ev.target.result);
-                    if (Array.isArray(data.dependencias)) {
-                        await db.collection("config").doc("dependencias").set({ lista: data.dependencias }, { merge: true });
-                    }
-                    if (Array.isArray(data.informes)) {
-                        for (const item of data.informes) {
-                            const { id, ...rest } = item;
-                            await db.collection("informes").add({ ...rest, createdAt: rest.createdAt || Date.now() });
-                        }
-                    }
-                    if (Array.isArray(data.carpetas)) {
-                        for (const item of data.carpetas) {
-                            const { id, ...rest } = item;
-                            await db.collection("carpetas").add({ ...rest, createdAt: rest.createdAt || Date.now() });
-                        }
-                    }
+                    if (Array.isArray(data.dependencias)) await db.collection("config").doc("dependencias").set({ lista: data.dependencias }, { merge: true });
+                    if (Array.isArray(data.informes)) for (const item of data.informes) { const { id, ...rest } = item; await db.collection("informes").add({ ...rest, createdAt: rest.createdAt || Date.now() }); }
+                    if (Array.isArray(data.bajas)) for (const item of data.bajas) { const { id, ...rest } = item; await db.collection("bajas_transferencias").add({ ...rest, createdAt: rest.createdAt || Date.now() }); }
+                    if (Array.isArray(data.carpetas)) for (const item of data.carpetas) { const { id, ...rest } = item; await db.collection("carpetas").add({ ...rest, createdAt: rest.createdAt || Date.now() }); }
                     toast("Respaldo importado a la nube", "success");
-                } catch (err) {
-                    toast("Archivo JSON inválido", "error");
-                }
+                } catch (err) { toast("Archivo JSON inválido", "error"); }
             };
             reader.readAsText(file);
         });
