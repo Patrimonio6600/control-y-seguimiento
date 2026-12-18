@@ -635,7 +635,17 @@
                     <div class="sub-box-title">Datos de Baja Definitiva</div>
                     <div class="form-grid">
                         <div class="field"><label for="baj-remito">N° de Remito *</label><input type="text" id="baj-remito" placeholder="Ej: 512"></div>
-                        <div class="field"><label for="baj-dependencia">Dependencia *</label><select id="baj-dependencia"></select></div>
+                        <div class="field">
+                            <div class="field-label-row">
+                                <label for="baj-dependencia">Dependencia *</label>
+                                <button type="button" class="link-btn btn-toggle-dep-baja" data-target-select="baj-dependencia" data-target-box="dep-box-baj">+ Nueva dependencia</button>
+                            </div>
+                            <select id="baj-dependencia"></select>
+                            <div class="new-dep-box" id="dep-box-baj">
+                                <input type="text" class="new-dep-input-baja" placeholder="EJ: SUBSEC. DE OBRAS" style="text-transform:uppercase;">
+                                <button type="button" class="btn btn-primary btn-save-dep-baja">Guardar</button>
+                            </div>
+                        </div>
                         <div class="field col-span-2"><label for="baj-detalle">Detalle del Bien *</label><input type="text" id="baj-detalle" placeholder="Descripción del bien dado de baja"></div>
                         <div class="field"><label for="baj-importe">Importe (ARS)</label><input type="number" id="baj-importe" step="0.01" min="0" placeholder="0.00"></div>
                         <div class="field"><label for="baj-salida">Fecha de Salida para la Firma</label><input type="date" id="baj-salida"></div>
@@ -649,7 +659,17 @@
                         <div class="sub-box-title">Origen</div>
                         <div class="form-grid">
                             <div class="field"><label for="tr-ori-remito">N° de Remito *</label><input type="text" id="tr-ori-remito" placeholder="Ej: 801"></div>
-                            <div class="field"><label for="tr-ori-dep">Dependencia de Origen *</label><select id="tr-ori-dep"></select></div>
+                            <div class="field">
+                                <div class="field-label-row">
+                                    <label for="tr-ori-dep">Dependencia de Origen *</label>
+                                    <button type="button" class="link-btn btn-toggle-dep-baja" data-target-select="tr-ori-dep" data-target-box="dep-box-tr-ori">+ Nueva dependencia</button>
+                                </div>
+                                <select id="tr-ori-dep"></select>
+                                <div class="new-dep-box" id="dep-box-tr-ori">
+                                    <input type="text" class="new-dep-input-baja" placeholder="EJ: SUBSEC. DE OBRAS" style="text-transform:uppercase;">
+                                    <button type="button" class="btn btn-primary btn-save-dep-baja">Guardar</button>
+                                </div>
+                            </div>
                             <div class="field col-span-2"><label for="tr-ori-detalle">Detalle del Bien *</label><input type="text" id="tr-ori-detalle" placeholder="Descripción del bien transferido"></div>
                             <div class="field"><label for="tr-ori-monto">Monto (ARS)</label><input type="number" id="tr-ori-monto" step="0.01" min="0" placeholder="0.00"></div>
                             <div class="field"><label for="tr-ori-salida">Fecha de Salida para la Firma</label><input type="date" id="tr-ori-salida"></div>
@@ -661,7 +681,17 @@
                         <div class="sub-box-title">Parte Receptora</div>
                         <div class="form-grid">
                             <div class="field"><label for="tr-rec-remito">N° de Remito *</label><input type="text" id="tr-rec-remito" placeholder="Ej: 802"></div>
-                            <div class="field"><label for="tr-rec-dep">Dependencia de Destino *</label><select id="tr-rec-dep"></select></div>
+                            <div class="field">
+                                <div class="field-label-row">
+                                    <label for="tr-rec-dep">Dependencia de Destino *</label>
+                                    <button type="button" class="link-btn btn-toggle-dep-baja" data-target-select="tr-rec-dep" data-target-box="dep-box-tr-rec">+ Nueva dependencia</button>
+                                </div>
+                                <select id="tr-rec-dep"></select>
+                                <div class="new-dep-box" id="dep-box-tr-rec">
+                                    <input type="text" class="new-dep-input-baja" placeholder="EJ: SUBSEC. DE OBRAS" style="text-transform:uppercase;">
+                                    <button type="button" class="btn btn-primary btn-save-dep-baja">Guardar</button>
+                                </div>
+                            </div>
                             <div class="field col-span-2"><label for="tr-rec-detalle">Detalle del Bien *</label><input type="text" id="tr-rec-detalle" placeholder="Descripción recibida"></div>
                             <div class="field"><label for="tr-rec-monto">Monto (ARS)</label><input type="number" id="tr-rec-monto" step="0.01" min="0" placeholder="0.00"></div>
                             <div class="field"><label for="tr-rec-salida">Fecha de Salida para la Firma</label><input type="date" id="tr-rec-salida"></div>
@@ -849,15 +879,15 @@
             else if (devueltos > 0) estado = { key: "parcial", label: `Parcial (${devueltos}/${total})`, cls: "badge-parcial" };
             return { items, total, devueltos, ultimoRegreso, estado };
         }
-
-        function renderDependencias(selectedVal = "") {
+        function renderDependencias(selectedVal = "", targetSelectId = "") {
             const sorted = [...new Set(dependencias.map(d => d.trim().toUpperCase()).filter(Boolean))].sort();
             dependencias = sorted;
             const opts = sorted.map(d => `<option value="${d}">${d}</option>`).join("");
 
             ["inf-dependencia", "baj-dependencia", "tr-ori-dep", "tr-rec-dep"].forEach(id => {
                 const sel = $(id);
-                const cur = id === "inf-dependencia" && selectedVal ? selectedVal : sel.value;
+                const shouldSelect = selectedVal && (!targetSelectId || targetSelectId === id);
+                const cur = shouldSelect ? selectedVal : sel.value;
                 sel.innerHTML = opts;
                 if (cur && sorted.includes(cur)) sel.value = cur;
             });
@@ -1157,8 +1187,38 @@
                 dependencias.push(val);
                 if (useCloud) await db.collection("config").doc("dependencias").set({ lista: dependencias }, { merge: true });
             }
-            renderDependencias(val); $("new-dep-input").value = ""; $("new-dep-box").classList.remove("open");
+            renderDependencias(val, "inf-dependencia"); $("new-dep-input").value = ""; $("new-dep-box").classList.remove("open");
             toast("Dependencia agregada: " + val, "success");
+        });
+
+        // Agregar nueva dependencia desde el modal de Bajas y Transferencias Internas
+        document.querySelectorAll(".btn-toggle-dep-baja").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const box = $(btn.dataset.targetBox);
+                if (!box) return;
+                box.classList.toggle("open");
+                const input = box.querySelector(".new-dep-input-baja");
+                if (box.classList.contains("open") && input) input.focus();
+            });
+        });
+
+        document.querySelectorAll(".btn-save-dep-baja").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                const box = btn.closest(".new-dep-box");
+                const toggleBtn = box?.parentElement?.querySelector(".btn-toggle-dep-baja");
+                const targetSelectId = toggleBtn?.dataset.targetSelect || "baj-dependencia";
+                const input = box?.querySelector(".new-dep-input-baja");
+                const val = (input?.value || "").trim().toUpperCase();
+                if (!val) return;
+                if (!dependencias.includes(val)) {
+                    dependencias.push(val);
+                    if (useCloud) await db.collection("config").doc("dependencias").set({ lista: dependencias }, { merge: true });
+                }
+                renderDependencias(val, targetSelectId);
+                if (input) input.value = "";
+                box.classList.remove("open");
+                toast("Dependencia agregada: " + val, "success");
+            });
         });
         $("form-informe").addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -1197,6 +1257,7 @@
         $("btn-new-baja").addEventListener("click", () => {
             $("form-baja").reset(); $("baj-id").value = "";
             $("baj-tipo").value = "BAJA_DEFINITIVA";
+            document.querySelectorAll("#modal-baja .new-dep-box").forEach(b => b.classList.remove("open"));
             toggleBajaFields(); renderDependencias();
             $("modal-baj-title").textContent = "Nuevo Movimiento (Baja / Transferencia)";
             $("modal-baja").classList.add("open");
