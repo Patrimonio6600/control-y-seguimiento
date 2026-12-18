@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficina de Patrimonio | Municipalidad de Mercedes</title>
+    <style>
+        /* =========================================================
+           VARIABLES Y ESTILOS BASE (CSS PURO AUTOCONTENIDO)
+           ========================================================= */
+        :root {
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-header: #0f172a;
+            --bg-header-subtle: #1e293b;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-soft: #eff6ff;
+
+            /* Semáforo */
+            --st-pendiente-bg: #f1f5f9;
+            --st-pendiente-tx: #334155;
+            --st-pendiente-bd: #cbd5e1;
+            --st-pendiente-dot: #64748b;
+
+            --st-firma-bg: #fef3c7;
+            --st-firma-tx: #92400e;
+            --st-firma-bd: #fde68a;
+            --st-firma-dot: #f59e0b;
+
+            --st-listo-bg: #dbeafe;
+            --st-listo-tx: #1e40af;
+            --st-listo-bd: #bfdbfe;
+            --st-listo-dot: #2563eb;
+
+            --st-derivado-bg: #dcfce7;
+            --st-derivado-tx: #166534;
+            --st-derivado-bd: #bbf7d0;
+            --st-derivado-dot: #16a34a;
+
+            --danger: #dc2626;
+            --danger-hover: #b91c1c;
+            --danger-soft: #fee2e2;
+
+            --radius: 14px;
+            --radius-sm: 10px;
+            --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        .app-header {
+            background-color: var(--bg-header);
+            color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .brand h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            background-color: var(--bg-header-subtle);
+            border: 1px solid #334155;
+            font-size: 0.75rem;
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #22c55e;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.25rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1rem;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .tab-btn:hover {
+            color: #f8fafc;
+        }
+
+        .tab-btn.active {
+            color: #ffffff;
+            border-bottom-color: #3b82f6;
+        }
+
+        /* Main */
+        main {
+            flex: 1;
+            padding: 1.5rem 0 2.5rem;
+        }
+
+        .section-panel {
+            display: none;
+            flex-direction: column;
+            gap: 1.25rem;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .section-panel.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 0.85rem;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.1rem 1.25rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .kpi-card.amber { border-color: var(--st-firma-bd); }
+        .kpi-card.blue { border-color: var(--st-listo-bd); }
+        .kpi-card.green { border-color: var(--st-derivado-bd); }
+        .kpi-card.slate { border-color: var(--st-pendiente-bd); }
+
+        .kpi-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .kpi-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-top: 0.25rem;
+            color: var(--text-main);
+        }
+
+        .kpi-card.amber .kpi-value { color: #b45309; }
+        .kpi-card.blue .kpi-value { color: #1d4ed8; }
+        .kpi-card.green .kpi-value { color: #15803d; }
+
+        .kpi-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .kpi-card.amber .kpi-icon { background: #fef3c7; color: #d97706; }
+        .kpi-card.blue .kpi-icon { background: #dbeafe; color: #2563eb; }
+        .kpi-card.green .kpi-icon { background: #dcfce7; color: #16a34a; }
+
+        /* Toolbar */
+        .toolbar {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.9rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .filters-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.6rem 0.85rem;
+            font-size: 0.875rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: #f8fafc;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        .search-wrap input {
+            padding-left: 2.3rem;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            background-color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .filter-select {
+            width: auto;
+            min-width: 170px;
+            font-weight: 500;
+        }
+
+        .actions-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: inherit;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, transform 0.05s ease, border-color 0.15s ease;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: #334155;
+            border-color: var(--border-strong);
+        }
+        .btn-secondary:hover { background-color: #e2e8f0; }
+
+        .btn-header {
+            background-color: #1e293b;
+            color: #f1f5f9;
+            border-color: #334155;
+            padding: 0.42rem 0.75rem;
+            font-size: 0.78rem;
+        }
+        .btn-header:hover { background-color: #334155; }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: #ffffff;
+        }
+        .btn-danger:hover { background-color: var(--danger-hover); }
+
+        .btn-icon {
+            padding: 0.42rem;
+            border-radius: 8px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease;
+        }
+        .btn-icon.edit { color: #2563eb; }
+        .btn-icon.edit:hover { background-color: #eff6ff; }
+        .btn-icon.delete { color: #dc2626; }
+        .btn-icon.delete:hover { background-color: #fee2e2; }
+
+        /* Table Card */
+        .table-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.85rem;
+            min-width: 960px;
+        }
+
+        table.compact {
+            min-width: 760px;
+        }
+
+        thead th {
+            background-color: #1e293b;
+            color: #f8fafc;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.85rem 0.9rem;
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 0.75rem 0.9rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .nowrap { white-space: nowrap; }
+        .truncate {
+            max-width: 220px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .badge-pendiente { background: var(--st-pendiente-bg); color: var(--st-pendiente-tx); border-color: var(--st-pendiente-bd); }
+        .badge-pendiente .badge-dot { background: var(--st-pendiente-dot); }
+
+        .badge-firma { background: var(--st-firma-bg); color: var(--st-firma-tx); border-color: var(--st-firma-bd); }
+        .badge-firma .badge-dot { background: var(--st-firma-dot); }
+
+        .badge-listo { background: var(--st-listo-bg); color: var(--st-listo-tx); border-color: var(--st-listo-bd); }
+        .badge-listo .badge-dot { background: var(--st-listo-dot); }
+
+        .badge-derivado { background: var(--st-derivado-bg); color: var(--st-derivado-tx); border-color: var(--st-derivado-bd); }
+        .badge-derivado .badge-dot { background: var(--st-derivado-dot); }
+
+        .dep-tag {
+            display: inline-block;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+            font-size: 0.73rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .dest-economia {
+            background: #e0e7ff;
+            color: #3730a3;
+            border: 1px solid #c7d2fe;
+        }
+
+        .dest-contaduria {
+            background: #e0f2fe;
+            color: #075985;
+            border: 1px solid #bae6fd;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            margin: 2px;
+        }
+
+        .table-footer {
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
+            padding: 0.7rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state {
+            padding: 3rem 1rem;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .empty-state p {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(2px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 50;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 660px;
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .modal.sm { max-width: 400px; }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 1.4rem;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            z-index: 2;
+        }
+
+        .modal-header h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-body {
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.6rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.9rem;
+        }
+
+        .form-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.8rem;
+        }
+
+        .col-span-2 {
+            grid-column: span 2;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #475569;
+            margin-bottom: 0.35rem;
+        }
+
+        .field-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.35rem;
+        }
+
+        .field-label-row label { margin-bottom: 0; }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
+        }
+        .link-btn:hover { text-decoration: underline; }
+
+        .new-dep-box {
+            margin-top: 0.5rem;
+            padding: 0.75rem;
+            background: var(--primary-soft);
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            display: none;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .new-dep-box.open { display: flex; }
+
+        .new-dep-row {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dates-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.9rem;
+        }
+
+        .dates-box-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            margin-bottom: 0.65rem;
+        }
+
+        .help-text {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Toast */
+        #toast-container {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            pointer-events: none;
+        }
+
+        .toast {
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.2s ease-out;
+            max-width: 320px;
+        }
+
+        .toast.success { background-color: #16a34a; }
+        .toast.error { background-color: #dc2626; }
+        .toast.info { background-color: #1e293b; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            background: #ffffff;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .form-grid, .form-grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .col-span-2 {
+                grid-column: span 1;
+            }
+            .filter-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor de notificaciones Toast -->
+    <div id="toast-container"></div>
+
+    <!-- Input oculto para importar respaldo JSON -->
+    <input type="file" id="import-json-input" accept=".json,application/json" style="display:none;">
+
+    <!-- =====================================================
+         ENCABEZADO INSTITUCIONAL
+         ===================================================== -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="22" x2="21" y2="22"></line>
+                            <line x1="6" y1="18" x2="6" y2="11"></line>
+                            <line x1="10" y1="18" x2="10" y2="11"></line>
+                            <line x1="14" y1="18" x2="14" y2="11"></line>
+                            <line x1="18" y1="18" x2="18" y2="11"></line>
+                            <polygon points="12 2 20 7 4 7"></polygon>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>Oficina de Patrimonio</h1>
+                        <p>Municipalidad de Mercedes &bull; Control y Seguimiento</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button type="button" class="btn btn-header" id="btn-export-json" title="Descargar copia de seguridad completa en formato JSON">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Respaldo JSON
+                    </button>
+                    <button type="button" class="btn btn-header" id="btn-import-json" title="Restaurar datos desde un archivo JSON">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        Importar JSON
+                    </button>
+                    <div class="status-pill" title="Los datos se guardan automáticamente en este navegador">
+                        <span class="status-dot"></span>
+                        <span>Guardado local activo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navegación por pestañas -->
+            <nav class="tabs" role="tablist">
+                <button type="button" class="tab-btn active" id="tab-informes" data-tab="informes" role="tab" aria-selected="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    Informes y Remitos
+                </button>
+                <button type="button" class="tab-btn" id="tab-carpetas" data-tab="carpetas" role="tab" aria-selected="false">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    Carpetas de Altas y Bajas
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+         ===================================================== -->
+    <main>
+        <div class="container">
+
+            <!-- MÓDULO 1: INFORMES Y REMITOS -->
+            <section id="section-informes" class="section-panel active">
+
+                <!-- KPIs -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-label">Total Registros</div>
+                            <div class="kpi-value" id="kpi-inf-total">0</div>
+                        </div>
+                        <div class="kpi-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        </div>
+                    </div>
+                    <div class="kpi-card slate">
+                        <div>
+                            <div class="kpi-label">En Patrimonio</div>
+                            <div class="kpi-value" id="kpi-inf-pendiente">0</div>
+                        </div>
+                        <div class="kpi-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                        </div>
+                    </div>
+                    <div class="kpi-card amber">
+                        <div>
+                            <div class="kpi-label">En Firma / Área</div>
+                            <div class="kpi-value" id="kpi-inf-firma">0</div>
+                        </div>
+                        <div class="kpi-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                    </div>
+                    <div class="kpi-card blue">
+                        <div>
+                            <div class="kpi-label">Listo para Pase</div>
+                            <div class="kpi-value" id="kpi-inf-listo">0</div>
+                        </div>
+                        <div class="kpi-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="9 15 11 17 15 13"/></svg>
+                        </div>
+                    </div>
+                    <div class="kpi-card green">
+                        <div>
+                            <div class="kpi-label">En Contaduría</div>
+                            <div class="kpi-value" id="kpi-inf-derivado">0</div>
+                        </div>
+                        <div class="kpi-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de herramientas -->
+                <div class="toolbar">
+                    <div class="filters-group">
+                        <div class="search-wrap">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="search-informes" placeholder="Buscar por N° informe, remito, detalle o dependencia...">
+                        </div>
+                        <select id="filter-estado-inf" class="filter-select">
+                            <option value="">Todos los estados</option>
+                            <option value="pendiente">En Patrimonio / Pendiente</option>
+                            <option value="firma">En Firma / En el Área</option>
+                            <option value="listo">Devuelto / Listo para Pase</option>
+                            <option value="derivado">Derivado a Contaduría</option>
+                        </select>
+                        <select id="filter-dep-inf" class="filter-select">
+                            <option value="">Todas las dependencias</option>
+                        </select>
+                    </div>
+
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-secondary" id="btn-export-inf-csv">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Exportar CSV
+                        </button>
+                        <button type="button" class="btn btn-primary" id="btn-new-informe">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Nuevo Registro
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabla de Informes y Remitos -->
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Inf. Recep.</th>
+                                    <th>Remito</th>
+                                    <th>Dependencia</th>
+                                    <th>Detalle</th>
+                                    <th class="text-right">Importe (ARS)</th>
+                                    <th class="text-center">Salida</th>
+                                    <th class="text-center">Entrada</th>
+                                    <th class="text-center">Pase</th>
+                                    <th class="text-center">Estado</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-informes"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <span id="count-informes-visible">0 registros mostrados</span>
+                        <span>Oficina de Patrimonio &bull; Total mostrado: <strong id="sum-informes-visible">$ 0,00</strong></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MÓDULO 2: CARPETAS DE ALTAS Y BAJAS -->
+            <section id="section-carpetas" class="section-panel">
+
+                <!-- KPIs Carpetas -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-label">Total Carpetas</div>
+                            <div class="kpi-value" id="kpi-carp-total">0</div>
+                        </div>
+                        <div class="kpi-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                    </div>
+                    <div class="kpi-card amber">
+                        <div>
+                            <div class="kpi-label">En Firma (Pendientes)</div>
+                            <div class="kpi-value" id="kpi-carp-firma">0</div>
+                        </div>
+                        <div class="kpi-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </div>
+                    </div>
+                    <div class="kpi-card green">
+                        <div>
+                            <div class="kpi-label">Devueltas</div>
+                            <div class="kpi-value" id="kpi-carp-devuelta">0</div>
+                        </div>
+                        <div class="kpi-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de herramientas Carpetas -->
+                <div class="toolbar">
+                    <div class="filters-group">
+                        <div class="search-wrap">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="search-carpetas" placeholder="Buscar por N° de remito u observación...">
+                        </div>
+                        <select id="filter-destino-carp" class="filter-select">
+                            <option value="">Todos los destinos</option>
+                            <option value="ECONOMÍA">ECONOMÍA</option>
+                            <option value="CONTADURÍA">CONTADURÍA</option>
+                        </select>
+                        <select id="filter-estado-carp" class="filter-select">
+                            <option value="">Todos los estados</option>
+                            <option value="firma">En Firma</option>
+                            <option value="devuelta">Devuelta</option>
+                        </select>
+                    </div>
+
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-secondary" id="btn-export-carp-csv">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Exportar CSV
+                        </button>
+                        <button type="button" class="btn btn-primary" id="btn-new-carpeta">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Nueva Carpeta
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabla de Carpetas -->
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="compact">
+                            <thead>
+                                <tr>
+                                    <th>Destino</th>
+                                    <th>Remitos Enviados</th>
+                                    <th class="text-center">Fecha Envío</th>
+                                    <th class="text-center">Fecha Regreso</th>
+                                    <th>Observaciones / Detalle</th>
+                                    <th class="text-center">Estado</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-carpetas"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <span id="count-carpetas-visible">0 carpetas mostradas</span>
+                        <span>Control de firmas de Secretarios (Economía / Contaduría)</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        Oficina de Patrimonio &bull; Municipalidad de Mercedes, Buenos Aires &bull; Sistema Digital de Control y Seguimiento
+    </footer>
+
+    <!-- =====================================================
+         MODAL: INFORME Y REMITO
+         ===================================================== -->
+    <div id="modal-informe" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-informe-title">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-informe-title">Nuevo Informe / Remito</h2>
+                <button type="button" class="btn-icon" id="btn-close-informe" aria-label="Cerrar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="form-informe" class="modal-body">
+                <input type="hidden" id="inf-id">
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="inf-numero">Informe de Recepción (N°) *</label>
+                        <input type="number" id="inf-numero" required placeholder="Ej: 1245">
+                    </div>
+                    <div class="field">
+                        <label for="inf-remito">N° de Remito *</label>
+                        <input type="number" id="inf-remito" required placeholder="Ej: 882">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="field-label-row">
+                        <label for="inf-dependencia">Dependencia Municipal *</label>
+                        <button type="button" class="link-btn" id="btn-toggle-new-dep">+ Nueva dependencia</button>
+                    </div>
+                    <select id="inf-dependencia" required style="text-transform: uppercase; font-weight: 600;"></select>
+                    <div id="new-dep-box" class="new-dep-box">
+                        <span style="font-size: 0.75rem; color: #1e40af; font-weight: 500;">
+                            Se guardará automáticamente en <strong>MAYÚSCULAS</strong> y quedará incorporada al listado.
+                        </span>
+                        <div class="new-dep-row">
+                            <input type="text" id="new-dep-input" placeholder="EJ: DIRECCIÓN DE TRÁNSITO" style="text-transform: uppercase; background: #fff;">
+                            <button type="button" class="btn btn-primary" id="btn-add-dep">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid-3">
+                    <div class="field col-span-2">
+                        <label for="inf-detalle">Detalle (Producto / Trámite) *</label>
+                        <input type="text" id="inf-detalle" required placeholder="Ej: Sillas ergonómicas y escritorio">
+                    </div>
+                    <div class="field">
+                        <label for="inf-importe">Importe (ARS $) *</label>
+                        <input type="number" id="inf-importe" step="0.01" min="0" required placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="dates-box">
+                    <div class="dates-box-title">Seguimiento de Fechas (Estado automático tipo semáforo)</div>
+                    <div class="form-grid-3">
+                        <div class="field">
+                            <label for="inf-salida" style="color:#92400e;">Salida (Retira área)</label>
+                            <input type="date" id="inf-salida">
+                        </div>
+                        <div class="field">
+                            <label for="inf-entrada" style="color:#1e40af;">Entrada (Devuelve firmado)</label>
+                            <input type="date" id="inf-entrada">
+                        </div>
+                        <div class="field">
+                            <label for="inf-pase" style="color:#166534;">Pase (A Contaduría)</label>
+                            <input type="date" id="inf-pase">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-informe">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Registro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         MODAL: CARPETA DE ALTAS Y BAJAS
+         ===================================================== -->
+    <div id="modal-carpeta" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-carpeta-title">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-carpeta-title">Nueva Carpeta de Inventario</h2>
+                <button type="button" class="btn-icon" id="btn-close-carpeta" aria-label="Cerrar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="form-carpeta" class="modal-body">
+                <input type="hidden" id="carp-id">
+
+                <div class="field">
+                    <label for="carp-destino">Destino (Firma de Secretario) *</label>
+                    <select id="carp-destino" required style="font-weight: 600;">
+                        <option value="ECONOMÍA">ECONOMÍA</option>
+                        <option value="CONTADURÍA">CONTADURÍA</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="carp-remitos">Números de Remitos Enviados *</label>
+                    <input type="text" id="carp-remitos" required placeholder="Ej: 102, 105, 108">
+                    <div class="help-text">Separá los números con coma para mostrarlos como etiquetas individuales.</div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="carp-envio" style="color:#92400e;">Fecha de Envío *</label>
+                        <input type="date" id="carp-envio" required>
+                    </div>
+                    <div class="field">
+                        <label for="carp-regreso" style="color:#166534;">Fecha de Regreso</label>
+                        <input type="date" id="carp-regreso">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="carp-obs">Observaciones / Detalle</label>
+                    <textarea id="carp-obs" rows="3" placeholder="Detalle adicional sobre las altas o bajas enviadas..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-carpeta">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Carpeta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         MODAL: CONFIRMACIÓN DE ELIMINACIÓN
+         ===================================================== -->
+    <div id="modal-confirm" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal sm">
+            <div class="modal-body" style="text-align: center; padding: 1.75rem 1.5rem;">
+                <div style="width:48px;height:48px;border-radius:50%;background:#fee2e2;color:#dc2626;display:flex;align-items:center;justify-content:center;margin:0 auto 0.75rem;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                </div>
+                <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem;">¿Eliminar registro?</h3>
+                <p id="confirm-message" style="font-size:0.875rem;color:#64748b;margin-bottom:1.25rem;">Esta acción no se puede deshacer.</p>
+                <div style="display:flex;gap:0.65rem;justify-content:center;">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-confirm" style="flex:1;">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="btn-accept-confirm" style="flex:1;">Sí, eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         LÓGICA JAVASCRIPT PURA (LOCALSTORAGE, SIN DEPENDENCIAS)
+         ===================================================== -->
+    <script>
+        (function () {
+            "use strict";
+
+            // Claves de almacenamiento local
+            var KEYS = {
+                informes: "patrimonio_mercedes_informes_v1",
+                carpetas: "patrimonio_mercedes_carpetas_v1",
+                dependencias: "patrimonio_mercedes_dependencias_v1"
+            };
+
+            var DEFAULT_DEPENDENCIAS = [
+                "CONTADURÍA",
+                "CULTURA Y EDUCACIÓN",
+                "DESARROLLO SOCIAL",
+                "ECONOMÍA",
+                "OBRAS PÚBLICAS",
+                "SECRETARÍA DE SALUD",
+                "SECRETARÍA DE SEGURIDAD",
+                "SERVICIOS PÚBLICOS",
+                "SUBSEC. GOBIERNO"
+            ];
+
+            // Estado en memoria
+            var state = {
+                informes: [],
+                carpetas: [],
+                dependencias: DEFAULT_DEPENDENCIAS.slice(),
+                pendingDelete: null
+            };
+
+            // =====================================================
+            // UTILIDADES SEGURAS
+            // =====================================================
+            function readStorage(key, fallback) {
+                try {
+                    var raw = window.localStorage.getItem(key);
+                    if (!raw) return fallback;
+                    var parsed = JSON.parse(raw);
+                    return parsed !== null && parsed !== undefined ? parsed : fallback;
+                } catch (e) {
+                    console.warn("No se pudo leer localStorage (" + key + "):", e);
+                    return fallback;
+                }
+            }
+
+            function writeStorage(key, value) {
+                try {
+                    window.localStorage.setItem(key, JSON.stringify(value));
+                } catch (e) {
+                    console.warn("No se pudo escribir localStorage (" + key + "):", e);
+                    showToast("No se pudo guardar en el navegador.", "error");
+                }
+            }
+
+            function generateId() {
+                return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+            }
+
+            function escapeHtml(val) {
+                if (val === null || val === undefined) return "";
+                return String(val)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            function formatCurrency(val) {
+                var num = parseFloat(val);
+                if (isNaN(num)) num = 0;
+                try {
+                    return "$ " + num.toLocaleString("es-AR", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    });
+                } catch (e) {
+                    return "$ " + num.toFixed(2);
+                }
+            }
+
+            function formatDate(dateStr) {
+                if (!dateStr) return '<span style="color:#cbd5e1;">&mdash;</span>';
+                var parts = String(dateStr).split("-");
+                if (parts.length !== 3) return escapeHtml(dateStr);
+                return escapeHtml(parts[2] + "/" + parts[1] + "/" + parts[0]);
+            }
+
+            function showToast(msg, type) {
+                try {
+                    var container = document.getElementById("toast-container");
+                    if (!container) return;
+                    var el = document.createElement("div");
+                    el.className = "toast " + (type || "success");
+                    el.textContent = msg;
+                    container.appendChild(el);
+                    setTimeout(function () {
+                        el.style.opacity = "0";
+                        el.style.transition = "opacity 0.25s ease";
+                        setTimeout(function () {
+                            if (el.parentNode) el.parentNode.removeChild(el);
+                        }, 260);
+                    }, 3000);
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            function normalizeDependencias(list) {
+                var set = {};
+                var merged = DEFAULT_DEPENDENCIAS.concat(Array.isArray(list) ? list : []);
+                for (var i = 0; i < merged.length; i++) {
+                    var name = String(merged[i] || "").trim().toUpperCase();
+                    if (name) set[name] = true;
+                }
+                return Object.keys(set).sort();
+            }
+
+            function loadAllData() {
+                state.informes = readStorage(KEYS.informes, []);
+                if (!Array.isArray(state.informes)) state.informes = [];
+
+                state.carpetas = readStorage(KEYS.carpetas, []);
+                if (!Array.isArray(state.carpetas)) state.carpetas = [];
+
+                var savedDeps = readStorage(KEYS.dependencias, []);
+                state.dependencias = normalizeDependencias(savedDeps);
+                writeStorage(KEYS.dependencias, state.dependencias);
+            }
+
+            // =====================================================
+            // ESTADOS TIPO SEMÁFORO
+            // =====================================================
+            function getInformeStatus(item) {
+                if (item.pase && String(item.pase).trim() !== "") {
+                    return { key: "derivado", label: "Derivado a Contaduría", cls: "badge-derivado" };
+                }
+                if (item.entrada && String(item.entrada).trim() !== "") {
+                    return { key: "listo", label: "Devuelto / Listo para Pase", cls: "badge-listo" };
+                }
+                if (item.salida && String(item.salida).trim() !== "") {
+                    return { key: "firma", label: "En Firma / En el Área", cls: "badge-firma" };
+                }
+                return { key: "pendiente", label: "En Patrimonio", cls: "badge-pendiente" };
+            }
+
+            // =====================================================
+            // RENDERIZADO DE DEPENDENCIAS
+            // =====================================================
+            function renderDependencias() {
+                var formSel = document.getElementById("inf-dependencia");
+                var filterSel = document.getElementById("filter-dep-inf");
+                var prevForm = formSel.value;
+                var prevFilter = filterSel.value;
+
+                var optionsHtml = state.dependencias.map(function (dep) {
+                    return '<option value="' + escapeHtml(dep) + '">' + escapeHtml(dep) + '</option>';
+                }).join("");
+
+                formSel.innerHTML = optionsHtml;
+                filterSel.innerHTML = '<option value="">Todas las dependencias</option>' + optionsHtml;
+
+                if (prevForm && state.dependencias.indexOf(prevForm) !== -1) {
+                    formSel.value = prevForm;
+                }
+                if (prevFilter && state.dependencias.indexOf(prevFilter) !== -1) {
+                    filterSel.value = prevFilter;
+                }
+            }
+
+            // =====================================================
+            // RENDERIZADO: INFORMES Y REMITOS
+            // =====================================================
+            function getFilteredInformes() {
+                var q = document.getElementById("search-informes").value.trim().toLowerCase();
+                var est = document.getElementById("filter-estado-inf").value;
+                var dep = document.getElementById("filter-dep-inf").value;
+
+                return state.informes.filter(function (item) {
+                    var status = getInformeStatus(item).key;
+                    if (est && status !== est) return false;
+                    if (dep && item.dependencia !== dep) return false;
+                    if (q) {
+                        var text = [item.informe, item.remito, item.dependencia, item.detalle].join(" ").toLowerCase();
+                        if (text.indexOf(q) === -1) return false;
+                    }
+                    return true;
+                });
+            }
+
+            function renderInformes() {
+                var pend = 0, firma = 0, listo = 0, deriv = 0;
+                for (var i = 0; i < state.informes.length; i++) {
+                    var k = getInformeStatus(state.informes[i]).key;
+                    if (k === "pendiente") pend++;
+                    else if (k === "firma") firma++;
+                    else if (k === "listo") listo++;
+                    else if (k === "derivado") deriv++;
+                }
+
+                document.getElementById("kpi-inf-total").textContent = state.informes.length;
+                document.getElementById("kpi-inf-pendiente").textContent = pend;
+                document.getElementById("kpi-inf-firma").textContent = firma;
+                document.getElementById("kpi-inf-listo").textContent = listo;
+                document.getElementById("kpi-inf-derivado").textContent = deriv;
+
+                var rows = getFilteredInformes();
+                var totalMonto = 0;
+                for (var j = 0; j < rows.length; j++) {
+                    var m = parseFloat(rows[j].importe);
+                    if (!isNaN(m)) totalMonto += m;
+                }
+
+                document.getElementById("count-informes-visible").textContent =
+                    rows.length + " registro" + (rows.length === 1 ? "" : "s") + " mostrado" + (rows.length === 1 ? "" : "s");
+                document.getElementById("sum-informes-visible").textContent = formatCurrency(totalMonto);
+
+                var tbody = document.getElementById("tbody-informes");
+                if (rows.length === 0) {
+                    tbody.innerHTML =
+                        '<tr><td colspan="10" class="empty-state">' +
+                        '<p>No hay informes ni remitos para mostrar.</p>' +
+                        '<div style="font-size:0.78rem;margin-top:4px;">Hacé clic en <strong>+ Nuevo Registro</strong> para cargar el primero.</div>' +
+                        '</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = rows.map(function (item) {
+                    var st = getInformeStatus(item);
+                    var safeId = escapeHtml(item.id);
+                    return (
+                        '<tr>' +
+                            '<td><strong>' + escapeHtml(item.informe) + '</strong></td>' +
+                            '<td>' + escapeHtml(item.remito) + '</td>' +
+                            '<td><span class="dep-tag">' + escapeHtml(item.dependencia) + '</span></td>' +
+                            '<td class="truncate" title="' + escapeHtml(item.detalle) + '">' + escapeHtml(item.detalle) + '</td>' +
+                            '<td class="text-right nowrap"><strong>' + formatCurrency(item.importe) + '</strong></td>' +
+                            '<td class="text-center nowrap">' + formatDate(item.salida) + '</td>' +
+                            '<td class="text-center nowrap">' + formatDate(item.entrada) + '</td>' +
+                            '<td class="text-center nowrap">' + formatDate(item.pase) + '</td>' +
+                            '<td class="text-center"><span class="badge ' + st.cls + '"><span class="badge-dot"></span>' + escapeHtml(st.label) + '</span></td>' +
+                            '<td class="text-center nowrap">' +
+                                '<button type="button" class="btn-icon edit" data-action="edit-inf" data-id="' + safeId + '" title="Editar / Completar fechas">' +
+                                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>' +
+                                '</button>' +
+                                '<button type="button" class="btn-icon delete" data-action="del-inf" data-id="' + safeId + '" title="Eliminar">' +
+                                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>' +
+                                '</button>' +
+                            '</td>' +
+                        '</tr>'
+                    );
+                }).join("");
+            }
+
+            // =====================================================
+            // RENDERIZADO: CARPETAS DE ALTAS Y BAJAS
+            // =====================================================
+            function getFilteredCarpetas() {
+                var q = document.getElementById("search-carpetas").value.trim().toLowerCase();
+                var dest = document.getElementById("filter-destino-carp").value;
+                var est = document.getElementById("filter-estado-carp").value;
+
+                return state.carpetas.filter(function (item) {
+                    var isDev = Boolean(item.fechaRegreso && String(item.fechaRegreso).trim() !== "");
+                    if (dest && item.destino !== dest) return false;
+                    if (est === "devuelta" && !isDev) return false;
+                    if (est === "firma" && isDev) return false;
+                    if (q) {
+                        var text = [item.destino, item.remitos, item.observaciones].join(" ").toLowerCase();
+                        if (text.indexOf(q) === -1) return false;
+                    }
+                    return true;
+                });
+            }
+
+            function renderCarpetas() {
+                var enFirma = 0, devuelta = 0;
+                for (var i = 0; i < state.carpetas.length; i++) {
+                    if (state.carpetas[i].fechaRegreso && String(state.carpetas[i].fechaRegreso).trim() !== "") {
+                        devuelta++;
+                    } else {
+                        enFirma++;
+                    }
+                }
+
+                document.getElementById("kpi-carp-total").textContent = state.carpetas.length;
+                document.getElementById("kpi-carp-firma").textContent = enFirma;
+                document.getElementById("kpi-carp-devuelta").textContent = devuelta;
+
+                var rows = getFilteredCarpetas();
+                document.getElementById("count-carpetas-visible").textContent =
+                    rows.length + " carpeta" + (rows.length === 1 ? "" : "s") + " mostrada" + (rows.length === 1 ? "" : "s");
+
+                var tbody = document.getElementById("tbody-carpetas");
+                if (rows.length === 0) {
+                    tbody.innerHTML =
+                        '<tr><td colspan="7" class="empty-state">' +
+                        '<p>No hay carpetas registradas.</p>' +
+                        '<div style="font-size:0.78rem;margin-top:4px;">Hacé clic en <strong>+ Nueva Carpeta</strong> para registrar un envío a firma.</div>' +
+                        '</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = rows.map(function (c) {
+                    var isDev = Boolean(c.fechaRegreso && String(c.fechaRegreso).trim() !== "");
+                    var badgeHtml = isDev
+                        ? '<span class="badge badge-derivado"><span class="badge-dot"></span>Devuelta</span>'
+                        : '<span class="badge badge-firma"><span class="badge-dot"></span>En Firma</span>';
+
+                    var destClass = c.destino === "ECONOMÍA" ? "dest-economia" : "dest-contaduria";
+                    var chipsHtml = String(c.remitos || "")
+                        .split(",")
+                        .map(function (r) { return r.trim(); })
+                        .filter(Boolean)
+                        .map(function (r) { return '<span class="chip">#' + escapeHtml(r) + '</span>'; })
+                        .join("");
+
+                    var safeId = escapeHtml(c.id);
+                    return (
+                        '<tr>' +
+                            '<td><span class="dep-tag ' + destClass + '">' + escapeHtml(c.destino) + '</span></td>' +
+                            '<td>' + (chipsHtml || "&mdash;") + '</td>' +
+                            '<td class="text-center nowrap">' + formatDate(c.fechaEnvio) + '</td>' +
+                            '<td class="text-center nowrap">' + formatDate(c.fechaRegreso) + '</td>' +
+                            '<td class="truncate" title="' + escapeHtml(c.observaciones) + '">' + (c.observaciones ? escapeHtml(c.observaciones) : '<span style="color:#cbd5e1;">&mdash;</span>') + '</td>' +
+                            '<td class="text-center">' + badgeHtml + '</td>' +
+                            '<td class="text-center nowrap">' +
+                                '<button type="button" class="btn-icon edit" data-action="edit-carp" data-id="' + safeId + '" title="Editar / Registrar regreso">' +
+                                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>' +
+                                '</button>' +
+                                '<button type="button" class="btn-icon delete" data-action="del-carp" data-id="' + safeId + '" title="Eliminar">' +
+                                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>' +
+                                '</button>' +
+                            '</td>' +
+                        '</tr>'
+                    );
+                }).join("");
+            }
+
+            // =====================================================
+            // MODALES
+            // =====================================================
+            function openModal(id) {
+                document.getElementById(id).classList.add("open");
+            }
+
+            function closeModal(id) {
+                document.getElementById(id).classList.remove("open");
+            }
+
+            function openInformeModal(item) {
+                document.getElementById("new-dep-box").classList.remove("open");
+                document.getElementById("new-dep-input").value = "";
+                renderDependencias();
+
+                if (item) {
+                    document.getElementById("modal-informe-title").textContent = "Editar Informe N° " + item.informe;
+                    document.getElementById("inf-id").value = item.id;
+                    document.getElementById("inf-numero").value = item.informe || "";
+                    document.getElementById("inf-remito").value = item.remito || "";
+                    document.getElementById("inf-dependencia").value = item.dependencia || state.dependencias[0];
+                    document.getElementById("inf-detalle").value = item.detalle || "";
+                    document.getElementById("inf-importe").value = item.importe !== undefined ? item.importe : "";
+                    document.getElementById("inf-salida").value = item.salida || "";
+                    document.getElementById("inf-entrada").value = item.entrada || "";
+                    document.getElementById("inf-pase").value = item.pase || "";
+                } else {
+                    document.getElementById("modal-informe-title").textContent = "Nuevo Informe / Remito";
+                    document.getElementById("form-informe").reset();
+                    document.getElementById("inf-id").value = "";
+                }
+                openModal("modal-informe");
+            }
+
+            function openCarpetaModal(item) {
+                if (item) {
+                    document.getElementById("modal-carpeta-title").textContent = "Editar Carpeta";
+                    document.getElementById("carp-id").value = item.id;
+                    document.getElementById("carp-destino").value = item.destino || "ECONOMÍA";
+                    document.getElementById("carp-remitos").value = item.remitos || "";
+                    document.getElementById("carp-envio").value = item.fechaEnvio || "";
+                    document.getElementById("carp-regreso").value = item.fechaRegreso || "";
+                    document.getElementById("carp-obs").value = item.observaciones || "";
+                } else {
+                    document.getElementById("modal-carpeta-title").textContent = "Nueva Carpeta de Inventario";
+                    document.getElementById("form-carpeta").reset();
+                    document.getElementById("carp-id").value = "";
+                    document.getElementById("carp-envio").value = new Date().toISOString().slice(0, 10);
+                }
+                openModal("modal-carpeta");
+            }
+
+            function askConfirm(message, onAccept) {
+                document.getElementById("confirm-message").textContent = message;
+                state.pendingDelete = onAccept;
+                openModal("modal-confirm");
+            }
+
+            // =====================================================
+            // EXPORTACIÓN CSV & RESPALDO JSON
+            // =====================================================
+            function downloadFile(content, filename, mimeType) {
+                try {
+                    var blob = new Blob([content], { type: mimeType });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement("a");
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(function () { URL.revokeObjectURL(url); }, 100);
+                } catch (e) {
+                    console.error(e);
+                    showToast("Error al descargar el archivo.", "error");
+                }
+            }
+
+            function exportInformesCSV() {
+                var rows = getFilteredInformes();
+                if (rows.length === 0) {
+                    showToast("No hay registros para exportar.", "info");
+                    return;
+                }
+                var headers = ["INFORME DE RECEPCION", "REMITO", "DEPENDENCIA", "DETALLE", "IMPORTE", "SALIDA", "ENTRADA", "PASE", "ESTADO"];
+                var lines = [headers.join(";")];
+                rows.forEach(function (item) {
+                    var st = getInformeStatus(item).label;
+                    var det = String(item.detalle || "").replace(/"/g, '""');
+                    var dep = String(item.dependencia || "").replace(/"/g, '""');
+                    var imp = (parseFloat(item.importe) || 0).toFixed(2).replace(".", ",");
+                    lines.push([
+                        item.informe || "",
+                        item.remito || "",
+                        '"' + dep + '"',
+                        '"' + det + '"',
+                        imp,
+                        item.salida || "",
+                        item.entrada || "",
+                        item.pase || "",
+                        '"' + st + '"'
+                    ].join(";"));
+                });
+                var today = new Date().toISOString().slice(0, 10);
+                downloadFile("\uFEFF" + lines.join("\n"), "patrimonio_informes_" + today + ".csv", "text/csv;charset=utf-8;");
+                showToast("CSV de Informes exportado.");
+            }
+
+            function exportCarpetasCSV() {
+                var rows = getFilteredCarpetas();
+                if (rows.length === 0) {
+                    showToast("No hay carpetas para exportar.", "info");
+                    return;
+                }
+                var headers = ["DESTINO", "REMITOS ENVIADOS", "FECHA ENVIO", "FECHA REGRESO", "OBSERVACIONES", "ESTADO"];
+                var lines = [headers.join(";")];
+                rows.forEach(function (c) {
+                    var st = (c.fechaRegreso && String(c.fechaRegreso).trim() !== "") ? "Devuelta" : "En Firma";
+                    var rem = String(c.remitos || "").replace(/"/g, '""');
+                    var obs = String(c.observaciones || "").replace(/"/g, '""');
+                    lines.push([
+                        '"' + (c.destino || "") + '"',
+                        '"' + rem + '"',
+                        c.fechaEnvio || "",
+                        c.fechaRegreso || "",
+                        '"' + obs + '"',
+                        '"' + st + '"'
+                    ].join(";"));
+                });
+                var today = new Date().toISOString().slice(0, 10);
+                downloadFile("\uFEFF" + lines.join("\n"), "patrimonio_carpetas_" + today + ".csv", "text/csv;charset=utf-8;");
+                showToast("CSV de Carpetas exportado.");
+            }
+
+            function exportBackupJSON() {
+                var backup = {
+                    version: 1,
+                    exportedAt: new Date().toISOString(),
+                    dependencias: state.dependencias,
+                    informes: state.informes,
+                    carpetas: state.carpetas
+                };
+                var today = new Date().toISOString().slice(0, 10);
+                downloadFile(JSON.stringify(backup, null, 2), "respaldo_patrimonio_mercedes_" + today + ".json", "application/json;charset=utf-8;");
+                showToast("Respaldo JSON descargado.");
+            }
+
+            function importBackupJSON(file) {
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                    try {
+                        var data = JSON.parse(ev.target.result);
+                        if (!data || (!Array.isArray(data.informes) && !Array.isArray(data.carpetas))) {
+                            showToast("El archivo JSON no tiene un formato válido.", "error");
+                            return;
+                        }
+                        if (Array.isArray(data.informes)) state.informes = data.informes;
+                        if (Array.isArray(data.carpetas)) state.carpetas = data.carpetas;
+                        if (Array.isArray(data.dependencias)) {
+                            state.dependencias = normalizeDependencias(data.dependencias);
+                        }
+                        writeStorage(KEYS.informes, state.informes);
+                        writeStorage(KEYS.carpetas, state.carpetas);
+                        writeStorage(KEYS.dependencias, state.dependencias);
+
+                        renderDependencias();
+                        renderInformes();
+                        renderCarpetas();
+                        showToast("Respaldo restaurado correctamente.");
+                    } catch (e) {
+                        console.error(e);
+                        showToast("No se pudo leer el archivo JSON.", "error");
+                    }
+                };
+                reader.readAsText(file);
+            }
+
+            // =====================================================
+            // EVENT LISTENERS
+            // =====================================================
+            function bindEvents() {
+                // Pestañas
+                document.querySelectorAll(".tab-btn").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        var tab = btn.getAttribute("data-tab");
+                        document.querySelectorAll(".tab-btn").forEach(function (b) {
+                            b.classList.remove("active");
+                            b.setAttribute("aria-selected", "false");
+                        });
+                        btn.classList.add("active");
+                        btn.setAttribute("aria-selected", "true");
+
+                        document.getElementById("section-informes").classList.toggle("active", tab === "informes");
+                        document.getElementById("section-carpetas").classList.toggle("active", tab === "carpetas");
+                    });
+                });
+
+                // Respaldo JSON
+                document.getElementById("btn-export-json").addEventListener("click", exportBackupJSON);
+                document.getElementById("btn-import-json").addEventListener("click", function () {
+                    document.getElementById("import-json-input").value = "";
+                    document.getElementById("import-json-input").click();
+                });
+                document.getElementById("import-json-input").addEventListener("change", function (e) {
+                    if (e.target.files && e.target.files[0]) {
+                        importBackupJSON(e.target.files[0]);
+                    }
+                });
+
+                // Filtros Informes
+                document.getElementById("search-informes").addEventListener("input", renderInformes);
+                document.getElementById("filter-estado-inf").addEventListener("change", renderInformes);
+                document.getElementById("filter-dep-inf").addEventListener("change", renderInformes);
+
+                // Filtros Carpetas
+                document.getElementById("search-carpetas").addEventListener("input", renderCarpetas);
+                document.getElementById("filter-destino-carp").addEventListener("change", renderCarpetas);
+                document.getElementById("filter-estado-carp").addEventListener("change", renderCarpetas);
+
+                // Botones principales
+                document.getElementById("btn-new-informe").addEventListener("click", function () { openInformeModal(null); });
+                document.getElementById("btn-export-inf-csv").addEventListener("click", exportInformesCSV);
+                document.getElementById("btn-new-carpeta").addEventListener("click", function () { openCarpetaModal(null); });
+                document.getElementById("btn-export-carp-csv").addEventListener("click", exportCarpetasCSV);
+
+                // Cerrar modales
+                document.getElementById("btn-close-informe").addEventListener("click", function () { closeModal("modal-informe"); });
+                document.getElementById("btn-cancel-informe").addEventListener("click", function () { closeModal("modal-informe"); });
+                document.getElementById("btn-close-carpeta").addEventListener("click", function () { closeModal("modal-carpeta"); });
+                document.getElementById("btn-cancel-carpeta").addEventListener("click", function () { closeModal("modal-carpeta"); });
+                document.getElementById("btn-cancel-confirm").addEventListener("click", function () {
+                    state.pendingDelete = null;
+                    closeModal("modal-confirm");
+                });
+                document.getElementById("btn-accept-confirm").addEventListener("click", function () {
+                    if (typeof state.pendingDelete === "function") {
+                        state.pendingDelete();
+                    }
+                    state.pendingDelete = null;
+                    closeModal("modal-confirm");
+                });
+
+                // Cerrar al hacer click fuera del modal
+                document.querySelectorAll(".modal-backdrop").forEach(function (backdrop) {
+                    backdrop.addEventListener("click", function (e) {
+                        if (e.target === backdrop) {
+                            backdrop.classList.remove("open");
+                        }
+                    });
+                });
+
+                // Nueva dependencia
+                document.getElementById("btn-toggle-new-dep").addEventListener("click", function () {
+                    var box = document.getElementById("new-dep-box");
+                    box.classList.toggle("open");
+                    if (box.classList.contains("open")) {
+                        document.getElementById("new-dep-input").focus();
+                    }
+                });
+
+                document.getElementById("new-dep-input").addEventListener("input", function () {
+                    this.value = this.value.toUpperCase();
+                });
+
+                document.getElementById("btn-add-dep").addEventListener("click", function () {
+                    var input = document.getElementById("new-dep-input");
+                    var nombre = input.value.trim().toUpperCase();
+                    if (!nombre) {
+                        showToast("Escribí el nombre de la dependencia.", "error");
+                        return;
+                    }
+                    if (state.dependencias.indexOf(nombre) === -1) {
+                        state.dependencias.push(nombre);
+                        state.dependencias.sort();
+                        writeStorage(KEYS.dependencias, state.dependencias);
+                        renderDependencias();
+                        showToast('Dependencia "' + nombre + '" agregada.');
+                    } else {
+                        showToast("Esa dependencia ya existe en el listado.", "info");
+                    }
+                    document.getElementById("inf-dependencia").value = nombre;
+                    input.value = "";
+                    document.getElementById("new-dep-box").classList.remove("open");
+                });
+
+                // Submit Informe
+                document.getElementById("form-informe").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    try {
+                        var id = document.getElementById("inf-id").value;
+                        var dep = document.getElementById("inf-dependencia").value.trim().toUpperCase();
+                        var record = {
+                            id: id || generateId(),
+                            informe: document.getElementById("inf-numero").value.trim(),
+                            remito: document.getElementById("inf-remito").value.trim(),
+                            dependencia: dep,
+                            detalle: document.getElementById("inf-detalle").value.trim(),
+                            importe: parseFloat(document.getElementById("inf-importe").value) || 0,
+                            salida: document.getElementById("inf-salida").value || "",
+                            entrada: document.getElementById("inf-entrada").value || "",
+                            pase: document.getElementById("inf-pase").value || "",
+                            updatedAt: Date.now()
+                        };
+
+                        if (id) {
+                            for (var i = 0; i < state.informes.length; i++) {
+                                if (state.informes[i].id === id) {
+                                    record.createdAt = state.informes[i].createdAt || Date.now();
+                                    state.informes[i] = record;
+                                    break;
+                                }
+                            }
+                            showToast("Registro actualizado.");
+                        } else {
+                            record.createdAt = Date.now();
+                            state.informes.unshift(record);
+                            showToast("Nuevo registro guardado.");
+                        }
+
+                        writeStorage(KEYS.informes, state.informes);
+                        renderInformes();
+                        closeModal("modal-informe");
+                    } catch (err) {
+                        console.error(err);
+                        showToast("Error al guardar el registro.", "error");
+                    }
+                });
+
+                // Submit Carpeta
+                document.getElementById("form-carpeta").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    try {
+                        var id = document.getElementById("carp-id").value;
+                        var record = {
+                            id: id || generateId(),
+                            destino: document.getElementById("carp-destino").value,
+                            remitos: document.getElementById("carp-remitos").value.trim(),
+                            fechaEnvio: document.getElementById("carp-envio").value || "",
+                            fechaRegreso: document.getElementById("carp-regreso").value || "",
+                            observaciones: document.getElementById("carp-obs").value.trim(),
+                            updatedAt: Date.now()
+                        };
+
+                        if (id) {
+                            for (var i = 0; i < state.carpetas.length; i++) {
+                                if (state.carpetas[i].id === id) {
+                                    record.createdAt = state.carpetas[i].createdAt || Date.now();
+                                    state.carpetas[i] = record;
+                                    break;
+                                }
+                            }
+                            showToast("Carpeta actualizada.");
+                        } else {
+                            record.createdAt = Date.now();
+                            state.carpetas.unshift(record);
+                            showToast("Carpeta registrada.");
+                        }
+
+                        writeStorage(KEYS.carpetas, state.carpetas);
+                        renderCarpetas();
+                        closeModal("modal-carpeta");
+                    } catch (err) {
+                        console.error(err);
+                        showToast("Error al guardar la carpeta.", "error");
+                    }
+                });
+
+                // Delegación de eventos en tabla Informes
+                document.getElementById("tbody-informes").addEventListener("click", function (e) {
+                    var btn = e.target.closest("button[data-action]");
+                    if (!btn) return;
+                    var action = btn.getAttribute("data-action");
+                    var id = btn.getAttribute("data-id");
+                    var found = state.informes.find(function (x) { return x.id === id; });
+                    if (!found) return;
+
+                    if (action === "edit-inf") {
+                        openInformeModal(found);
+                    } else if (action === "del-inf") {
+                        askConfirm('¿Estás seguro de eliminar el Informe N° ' + found.informe + '?', function () {
+                            state.informes = state.informes.filter(function (x) { return x.id !== id; });
+                            writeStorage(KEYS.informes, state.informes);
+                            renderInformes();
+                            showToast("Registro eliminado.");
+                        });
+                    }
+                });
+
+                // Delegación de eventos en tabla Carpetas
+                document.getElementById("tbody-carpetas").addEventListener("click", function (e) {
+                    var btn = e.target.closest("button[data-action]");
+                    if (!btn) return;
+                    var action = btn.getAttribute("data-action");
+                    var id = btn.getAttribute("data-id");
+                    var found = state.carpetas.find(function (x) { return x.id === id; });
+                    if (!found) return;
+
+                    if (action === "edit-carp") {
+                        openCarpetaModal(found);
+                    } else if (action === "del-carp") {
+                        askConfirm("¿Estás seguro de eliminar el registro de esta carpeta?", function () {
+                            state.carpetas = state.carpetas.filter(function (x) { return x.id !== id; });
+                            writeStorage(KEYS.carpetas, state.carpetas);
+                            renderCarpetas();
+                            showToast("Carpeta eliminada.");
+                        });
+                    }
+                });
+            }
+
+            // Inicialización segura
+            function init() {
+                try {
+                    loadAllData();
+                    renderDependencias();
+                    renderInformes();
+                    renderCarpetas();
+                    bindEvents();
+                } catch (e) {
+                    console.error("Error al iniciar la aplicación:", e);
+                    showToast("Ocurrió un error al iniciar la aplicación.", "error");
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
